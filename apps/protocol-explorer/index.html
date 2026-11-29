@@ -7,12 +7,12 @@
     <title>Protocol Explorer · Learn how the internet works</title>
     <meta
       name="description"
-      content="Watch the internet work, packet by packet. Interactive lessons on HTTP, HTTPS, TCP, UDP, IP, DNS, DHCP, ICMP, SMTP, POP3, IMAP, FTP, SSH and TLS, with every packet decoded byte by byte. In English, Spanish, Portuguese, French, German, Turkish, Indonesian, Japanese, Chinese (Simplified and Traditional), Korean, Hindi, Arabic and Hebrew."
+      content="Watch the internet work, packet by packet. Interactive lessons on HTTP, HTTPS, WebSocket, WebRTC, SIP, RTSP, RTMP, QUIC, TCP, UDP, IP, BGP, IPv6, DNS, DNS over HTTPS, DNSSEC, DHCP, ICMP, IGMP and multicast, NTP, Ethernet and switches, PPPoE, Wi-Fi, WPA3, RADIUS and 802.1X, captive portals, SMTP, POP3, IMAP, FTP, SMB, SSH, TLS, proxies, SOCKS5, WireGuard, IPsec and Modbus, with every packet decoded byte by byte. In English, Spanish, Portuguese, French, German, Italian, Dutch, Polish, Albanian, Turkish, Greek, Russian, Ukrainian, Indonesian, Vietnamese, Japanese, Chinese (Simplified and Traditional), Korean, Hindi, Arabic and Hebrew."
     />
     <meta name="author" content="Dilum Sanjaya" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#fdfdfe" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://protocol-explorer-alpha.vercel.app/" />
     <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
@@ -36,6 +36,7 @@
     <meta property="og:locale:alternate" content="fr_FR" />
     <meta property="og:locale:alternate" content="de_DE" />
     <meta property="og:locale:alternate" content="tr_TR" />
+    <meta property="og:locale:alternate" content="uk_UA" />
     <meta property="og:locale:alternate" content="id_ID" />
     <meta property="og:locale:alternate" content="ja_JP" />
     <meta property="og:locale:alternate" content="zh_CN" />
@@ -59,7 +60,7 @@
         "description": "Interactive lessons on how internet protocols work, with every packet decoded byte by byte.",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Any",
-        "inLanguage": ["en", "es", "pt-BR", "fr", "de", "tr", "id", "ja", "zh-CN", "zh-TW", "ko", "hi", "ar", "he"],
+        "inLanguage": ["en", "es", "pt-BR", "fr", "it", "de", "nl", "pl", "sq", "tr", "id", "vi", "el", "uk", "ru", "zh-CN", "zh-TW", "ja", "ko", "hi", "ar", "he"],
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "author": { "@type": "Person", "name": "Dilum Sanjaya", "url": "https://x.com/DilumSanjaya" }
@@ -78,8 +79,8 @@
       }
     </script>
     <script src="./pe-defaults.js"></script>
-    <script type="module" crossorigin src="./assets/index-4NePqLyW.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D7FMEo1m.css">
+    <script type="module" crossorigin src="./assets/index-CJ4fWjik.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwjpA-vk.css">
     <link rel="stylesheet" href="./assets/pe-overrides.css">
   </head>
   <body>
@@ -138,7 +139,7 @@
         color: #00238a; background: #fdfdfe;
         opacity: 0; animation: pe-fallback 0.3s ease 1.6s forwards;
       }
-      html[data-theme="dark"] #app:empty::after { color: #9db0d8; background: #121212; }
+      html[data-theme="dark"] #app:empty::after { color: #9db0d8; background: #0b0c0e; }
       @keyframes pe-fallback { to { opacity: 1; } }
       @media (prefers-reduced-motion: reduce) {
         #app:empty::after { animation: none; opacity: 1; }

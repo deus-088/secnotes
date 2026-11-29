@@ -226,7 +226,7 @@
       title: '算法可视化实验室',
       desc: '86 节交互课程，用逐步演示和动态图解学习数据结构、排序、图算法与动态规划。',
       href: 'apps/byte-sized-algorithms/index.html',
-      cta: '开始学习'
+      cta: '立即进入'
     }
   ];
 

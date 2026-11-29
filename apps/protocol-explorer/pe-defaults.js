@@ -1,5 +1,5 @@
 /* ============================================================================
-   Protocol Explorer — 站内默认值（2026-11-04）
+   Protocol Explorer — 站内默认值（2026-11-26）
    ----------------------------------------------------------------------------
    首次进入：深色主题 + 简体中文。
    用户手动切换过（localStorage 已有值）则尊重其选择，不再覆盖。
@@ -15,7 +15,7 @@
       localStorage.setItem('protocol-explorer:lang', 'zh');
       root.lang = 'zh-CN';
     }
-    var color = dark ? '#121212' : '#fdfdfe';
+    var color = dark ? '#0b0c0e' : '#fdfdfe';
     var metas = document.querySelectorAll('meta[name="theme-color"]');
     for (var i = 0; i < metas.length; i++) metas[i].content = color;
   } catch (e) {

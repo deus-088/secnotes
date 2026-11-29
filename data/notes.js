@@ -15,9 +15,9 @@ window.SEC_BLOG = {
 "stats":{
 "notes":20,
 "categories":9,
-"tags":20,
-"words":13721,
-"builtAt":"2026-11-23 19:41"
+"tags":19,
+"words":14542,
+"builtAt":"2026-11-29 16:44"
 },
 "categories":[
 [
@@ -41,15 +41,15 @@ window.SEC_BLOG = {
 2
 ],
 [
+"JS逆向",
+1
+],
+[
 "工具基础",
 1
 ],
 [
 "情报收集",
-1
-],
-[
-"漏洞报告",
 1
 ],
 [
@@ -119,10 +119,6 @@ window.SEC_BLOG = {
 1
 ],
 [
-"漏洞报告",
-1
-],
-[
 "爆破",
 1
 ],
@@ -151,6 +147,21 @@ window.SEC_BLOG = {
 ],
 "notes":[
 {
+"slug":"js逆向入门从fjnu教务处",
+"title":"JS逆向入门（一）",
+"date":"2026-11-29",
+"category":"JS逆向",
+"subcategory":"",
+"tags":[],
+"summary":"前端JS逆向入门（基于FJNU教务处登录接口）",
+"body":"# 前端JS逆向入门（基于FJNU教务处登录接口）\n\n>第一次做JS分析，由于没有密码学基础，只分析其表层（混淆输入→加密JS→公钥获取）\n\n> 【声明】：本文未进行任何网络攻击行为，也不会提供任何对抗加密的代码、脚本等（也没那能力）\n\n## 一、前置知识\n### 1.1 Base64\n把二进制数据用 64 个可见字符重新表示一遍，不是加密，网上一搜就有工具\n### 1.2 对称加密vs非对称加密（RSA）\n对称：加密解密用同一把钥匙\n\n非对称（RSA）：有一对（2把）钥匙\n- 公钥：公开给所有人，用于加密（像一把人人都能用的\"锁\"）\n- 私钥：只有服务器自己留着，用于解密（只有它手里的\"钥匙\"能开）\n\n### 1.3 关键JS文件寻找思路\n以下用开发者工具F12的搜索功能：\n\n关键词：password、login、encrypt、pwd、mm（\"密码\"缩写为mm）\n\n看文件名：带 login、crypto、rsa 的优先看\n\n### 1.4 有关RSA的数学基础\n> 在高中的时候刷数学题，2025八省联考有过一道密码学的题作为压轴（19）题，后面b站有很多基于密码学视角讲解那道题（我都看完了），属于是启蒙了\n\n一句话：\n```bash\n密文 = 明文^e mod n       （^ 表示乘方，mod 表示取余）\n```\n- n（模数）和 e（指数）就是公钥的两个数字\n- 服务器手里还有两个秘密数字，能把 密文^d mod n 算回明文，其中 d 是私钥\n- 因为大数分解极难，别人拿到 n、e 也算不出 d，所以打不开\n- 加密只需要 n 和 e（公钥），解密才需要私钥\n\n### 1.5 什么是填充？为什么填充》\n直接对明文做 RSA 有个问题：如果明文很短，同样的明文每次会算出同样的密文（确定性），于是实际使用前会先给明文\"包装\"一层随机数据，这个包装就叫填充。本次用的是经典标准 PKCS#1 v1.5，格式是：\n```test\n00 || 02 || 一串随机非零字节 || 00 || 真正的明文(UTF-8)\n```\n- 中间是一长串随机字节（每次不同，所以每次密文都不同）\n\n\n## 二、从输入密码到加密逻辑\n### 2.1 多重诱饵（干扰自动填充）\n以下是HTML文件\n![图片](assets/uploads/202611/jsfjnu-efd1a535bc.png)\n上面这两个是诱饵框，看style可知是隐藏的\n\n![图片](assets/uploads/202611/jsfjnu-2a1f40849c.png)\n上面这个是用户名（yhm）的真实定义，且明文显示在请求体里\n\n重点是下面这张图：\n![图片](assets/uploads/202611/jsfjnu-e010c5ae42.png)\n- 弄了2个输入：name=mm，但其它都不同\n- 弄了2个输入：type=password，但其style不同，且有一个是带id的\n\n整理一下：\n![图片](assets/uploads/202611/jsfjnu-6538b630d7.png)\n- `display:none`：在页面上隐藏；`autocomplete=\"off\"`：防止自动填充\n- `name=\"mm\"`：决定提交时字段名叫 mm。\n- 注意 hidMm 和 mm 两个框名字都叫 mm！但 id 不同（hidMm和mm）。id 是给 JS 定位用的，name是给提交用的\n\n服务器想干什么：\n- 不希望密码自动填充\n- 放了两个name=mm，一个给你正常输入，一个用来抗干扰\n\n结果：抓包时请求体里会出现两个 mm 字段，值一样（都是密文）\n\n### 2.2 找出加密用的JS\n以下是`login.js?ver=时间戳`的211-218行\n```js\nif ($(\"#mmsfjm\").val() == '0') {\n            $(\"#hidMm\").val($(\"#mm\").val());\n// 开关=0：不加密，直接把明文同步到隐藏框\n        } else {\n// 开关=1：走 RSA 加密（本站就是这条路）\n            var rsaKey = new RSAKey();\n            rsaKey.setPublic(b64tohex(modulus), b64tohex(exponent));\n            var enPassword = hex2b64(rsaKey.encrypt($(\"#mm\").val()));\n            $(\"#mm\").val(enPassword);     // 用密文覆盖可见框\n            $(\"#hidMm\").val(enPassword);  // 用密文覆盖隐藏框  \n//页面上放了一个隐藏的password类型输入框，name也是mm，防止密码自动填充，在提交的时候把内容设置成跟输入的密码一致\n```\n- 利用`mmsfjm`这个定义来判断，当其不等于0时都进入加密。那肯定是得加密了是吧，所以在login_slogin.html的第98行有对其定义：\n\n`<input type=\"hidden\" name=\"mmsfjm\" id=\"mmsfjm\" value= 1>`\n\n所以这个值恒为1，也就是必须走else的加密路线\n\n*注：mmsfjm是什么意思，是“密码是否加密”缩写*\n\n#### 加密逐步分析\n```js\nvar rsaKey = new RSAKey();\n```\n- 这是 RSA 库（rsa.js）里的一个\"类\"，创建一个 RSA 运算对象\n```js\nrsaKey.setPublic(b64tohex(modulus), b64tohex(exponent));\n```\n- 给它设置公钥\n- modulus（模数 n）和 exponent（指数 e）是从服务器拿来的\n- b64tohex(...)：服务器给的是 Base64 字符串，这里先转成十六进制\n```js\nvar enPassword = hex2b64(rsaKey.encrypt($(\"#mm\").val()));\n```\n- $(\"#mm\").val()：输入的明文密码\n- rsaKey.encrypt(...)：核心加密——先做 PKCS#1 填充，再做 密文 = 明文^e mod n，输出十六进制（这是我未深入研究的）\n- hex2b64(...)：把十六进制转成Base64\n- enPassword ：最终要发送的密文\n```js\n$(\"#mm\").val(enPassword);       // 用密文覆盖可见框\n$(\"#hidMm\").val(enPassword);    // 用密文覆盖隐藏框\n```\n把两个 mm 框的值都改成密文，从此请求体里再没有明文\n![图片](assets/uploads/202611/jsfjnu-9cf06a3acf.png)\n### 三、公钥从何而来\n搜索modulus即可看到在login.js?ver=的第134-139行：\n```js\nvar modulus, exponent;\n\n$.getJSON(_path + \"/xtgl/login_getPublicKey.html?time=\" + new Date().getTime(), function (data) {\n    modulus = data[\"modulus\"];\n    exponent = data[\"exponent\"];\n});\n```\n- 从那个接口里拿一个新的json然后加上时间戳\n\n所以直接调用这个接口`/jwglxt/xtgl/login_getPublicKey.html`：\n![图片](assets/uploads/202611/jsfjnu-536cdf91d2.png)\n看到返回了modulus和exponent，\n#### 一次性密钥\n多次请求后发现，每次的modulus都不一样，说明服务器不一直用同一个公钥，而是生成一个新的密钥（一次性密钥），但e永远是一个值\n\n## 四、核心加密算法\n（rsa.js / base64.js / jsbn.js）\n\n我有一天会回来的，现在还没有密码学基础",
+"source":"notes/js逆向入门从fjnu教务处.md",
+"words":1186,
+"reading_time":3,
+"updated":"2026-11-29",
+"draft":false
+},
+{
 "slug":"week2周报",
 "title":"Week2周报",
 "date":"2026-11-13",
@@ -164,7 +175,7 @@ window.SEC_BLOG = {
 "source":"notes/week2周报.md",
 "words":127,
 "reading_time":1,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -181,7 +192,7 @@ window.SEC_BLOG = {
 "source":"notes/短信验证码常见漏洞.md",
 "words":876,
 "reading_time":3,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -196,7 +207,7 @@ window.SEC_BLOG = {
 "source":"notes/xss二基础概念.md",
 "words":1520,
 "reading_time":4,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -213,7 +224,7 @@ window.SEC_BLOG = {
 "source":"notes/sql注入五三种注入位置的注入.md",
 "words":877,
 "reading_time":3,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -230,7 +241,7 @@ window.SEC_BLOG = {
 "source":"notes/week-1-周报.md",
 "words":193,
 "reading_time":1,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -247,7 +258,7 @@ window.SEC_BLOG = {
 "source":"notes/sql注入四盲注.md",
 "words":846,
 "reading_time":3,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -264,7 +275,7 @@ window.SEC_BLOG = {
 "source":"notes/sql注入三报错注入.md",
 "words":554,
 "reading_time":2,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -282,24 +293,7 @@ window.SEC_BLOG = {
 "source":"notes/短信验证码相关漏洞.md",
 "words":773,
 "reading_time":2,
-"updated":"2026-11-15",
-"draft":false
-},
-{
-"slug":"独立发现广东佛山一公司存在弱口令及用户枚举",
-"title":"实战1:某公司某业务后台存在弱口令及用户枚举",
-"date":"2026-10-18",
-"category":"漏洞报告",
-"subcategory":"",
-"tags":[
-"漏洞报告"
-],
-"summary":"佛山市某科技有限公司云名片业务管理后台存在弱口令与任意用户枚举",
-"body":"# 佛山市某公司云名片后台管理系统存在弱口令\n\n> 用户枚举 → 登录接口无限制 → 爆破 → 弱口令\n\n## 一、基本信息\n- \n- 漏洞类型：弱口令、POST型\n- 弱口令账号：admin，密码：test123\n- 漏洞URL：修复前暂不公布\n\n## 二、任意用户枚举\n登录时分别尝试账号admin1和admin，发现其返回的提示不一致\n![图片](assets/uploads/202610/__new__-8e4ce2a609.png)\n又多试了几个账户，回显均同右图，可以确定存在用户枚举，且admin就是实际存在的用户\n\n\n## 三、弱口令\n### 3.1 拦截请求包\n使用BP拦截请求包，请求类型为POST型，初始请求体为：\n```http\nusername=admin&password=12345\n```\n### 3.2 添加payload\n为密码位置添加 payload，添加上我用AI自研的大密码字典\n![图片](assets/uploads/202610/30788b6f4a.png)\n\n### 3.3 发起攻击\n- 1) 发起攻击，静待3分钟。\n- 2) 期间筛选请求响应状态为200，并按长度降序排序，**观察长度变化**\n- 3) 大概1分钟以后，第6009次请求长度出现变化（如下图左边），与其它请求不一致，暂停攻击，尝试密码\n- 4) 账号密码输入，提示登录成功，进入公司后台\n\n![图片](assets/uploads/202610/9ed503d3c0.jpg)\n## 四、漏洞危害\n如上图右边，涵盖：\n- 管理员权限管理（删除管理员）\n- 公司信息（上图右边界面）\n- 会员管理（其中含62家公司名片管理后台账户密码，影响很大）\n- 留言板（3个工程师的电话）",
-"source":"notes/独立发现广东佛山一公司存在弱口令及用户枚举.md",
-"words":365,
-"reading_time":1,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -316,7 +310,7 @@ window.SEC_BLOG = {
 "source":"notes/xss一基础.md",
 "words":664,
 "reading_time":2,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -333,7 +327,7 @@ window.SEC_BLOG = {
 "source":"notes/情报收集入门二简单的综合信息收集.md",
 "words":619,
 "reading_time":2,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -353,7 +347,7 @@ window.SEC_BLOG = {
 "source":"notes/立项常见情报收集工具kali.md",
 "words":1250,
 "reading_time":4,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -371,7 +365,7 @@ window.SEC_BLOG = {
 "source":"notes/sql注入二.md",
 "words":527,
 "reading_time":2,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -388,7 +382,7 @@ window.SEC_BLOG = {
 "source":"notes/sql注入实战.md",
 "words":623,
 "reading_time":2,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -406,7 +400,7 @@ window.SEC_BLOG = {
 "source":"notes/sql注入原理.md",
 "words":632,
 "reading_time":2,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -423,7 +417,7 @@ window.SEC_BLOG = {
 "source":"notes/数据库基础.md",
 "words":174,
 "reading_time":1,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -440,7 +434,7 @@ window.SEC_BLOG = {
 "source":"notes/linux一基础命令.md",
 "words":649,
 "reading_time":2,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -457,7 +451,7 @@ window.SEC_BLOG = {
 "source":"notes/http协议.md",
 "words":1735,
 "reading_time":5,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -475,7 +469,7 @@ window.SEC_BLOG = {
 "source":"notes/ip地址与端口.md",
 "words":578,
 "reading_time":2,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 },
 {
@@ -490,11 +484,12 @@ window.SEC_BLOG = {
 "source":"notes/开始.md",
 "words":139,
 "reading_time":1,
-"updated":"2026-11-15",
+"updated":"2026-11-29",
 "draft":false
 }
 ],
 "links":{
+"js逆向入门从fjnu教务处":[],
 "week2周报":[
 "sql注入五三种注入位置的注入",
 "xss二基础概念",
@@ -513,7 +508,6 @@ window.SEC_BLOG = {
 "sql注入四盲注":[],
 "sql注入三报错注入":[],
 "短信验证码相关漏洞":[],
-"独立发现广东佛山一公司存在弱口令及用户枚举":[],
 "xss一基础":[],
 "情报收集入门二简单的综合信息收集":[],
 "立项常见情报收集工具kali":[],
@@ -529,6 +523,7 @@ window.SEC_BLOG = {
 "开始":[]
 },
 "backlinks":{
+"js逆向入门从fjnu教务处":[],
 "week2周报":[],
 "短信验证码常见漏洞":[
 "week2周报"
@@ -550,7 +545,6 @@ window.SEC_BLOG = {
 "短信验证码常见漏洞",
 "week-1-周报"
 ],
-"独立发现广东佛山一公司存在弱口令及用户枚举":[],
 "xss一基础":[],
 "情报收集入门二简单的综合信息收集":[],
 "立项常见情报收集工具kali":[],
@@ -566,6 +560,7 @@ window.SEC_BLOG = {
 "开始":[]
 },
 "broken":{
+"js逆向入门从fjnu教务处":[],
 "week2周报":[],
 "短信验证码常见漏洞":[],
 "xss二基础概念":[],
@@ -574,7 +569,6 @@ window.SEC_BLOG = {
 "sql注入四盲注":[],
 "sql注入三报错注入":[],
 "短信验证码相关漏洞":[],
-"独立发现广东佛山一公司存在弱口令及用户枚举":[],
 "xss一基础":[],
 "情报收集入门二简单的综合信息收集":[
 "情报收集入门（一）"
