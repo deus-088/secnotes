@@ -56,7 +56,767 @@ html[lang|="zh"] {
   --k-fill-dce5f6: #24262b;
 }
 
-/* 3. 隐藏顶栏「DESIGNED BY DilumSanjaya」 ---------------------------------
+/* 3. 视觉骨架：与算法实验室共享字体、顶栏和课程树 ----------------------- */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../byte-sized-algorithms/assets/inter-latin-BwkfbSeq.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../byte-sized-algorithms/assets/inter-latin-ext-DpK-iCPk.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("../../byte-sized-algorithms/assets/jetbrains-mono-latin-B9CIFXIH.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  --font-sans: "Inter Variable", Inter, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC",
+    "Source Han Sans SC", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace,
+    "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--font-sans);
+}
+
+body,
+button,
+input {
+  font-family: var(--font-sans);
+}
+
+.network,
+.sequence,
+.ins-bar,
+.hx-row,
+.brand-text h1,
+.proto-name,
+.step-num,
+kbd {
+  font-family: var(--font-mono);
+}
+
+/* 顶栏：品牌在左，学习状态居中，搜索/工具在右，与算法实验室同高同序。 */
+.shell {
+  grid-template-rows: 64px minmax(0, 1fr);
+  padding: 0 12px 10px 10px;
+}
+
+.topbar {
+  min-width: 0;
+  gap: 0;
+  height: 64px;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar .brand {
+  min-width: 0;
+  max-width: 390px;
+  gap: 11px;
+}
+
+.topbar .logo-frame {
+  width: 46px;
+  height: 46px;
+  margin: 0;
+}
+
+.topbar .logo-cube {
+  width: 31px;
+  height: 31px;
+}
+
+.brand-text {
+  min-width: 0;
+  margin-inline-start: 0;
+}
+
+.brand-text h1 {
+  font-size: 19px;
+  line-height: 23px;
+  font-weight: 780;
+  letter-spacing: -.035em;
+}
+
+.brand-text h1 em {
+  margin-inline-start: .18em;
+}
+
+.brand-text p {
+  overflow: hidden;
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 15px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  text-overflow: ellipsis;
+}
+
+.topbar > .topbar-sep,
+.topbar-tools > .topbar-sep {
+  display: none;
+}
+
+.topbar .now {
+  flex: 0 1 230px;
+  min-width: 150px;
+  margin-inline: clamp(20px, 3vw, 46px) 12px;
+}
+
+.topbar .osi {
+  width: 192px;
+  margin-inline-end: 18px;
+}
+
+.topbar .topbar-tools {
+  gap: 8px;
+  min-width: 0;
+  margin-inline-start: auto;
+}
+
+.topbar .search-btn {
+  width: clamp(180px, 20vw, 330px);
+  height: 40px;
+  padding-inline: 13px 9px;
+  border-radius: 8px;
+  background: var(--k-fill-fefeff);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset,
+    0 1px 2px rgba(0, 0, 0, .35);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.topbar .search-btn:hover {
+  background: var(--k-fill-f3f6fd);
+}
+
+.topbar .search-btn kbd {
+  display: none;
+}
+
+.topbar .view-tools {
+  gap: 8px;
+  margin-inline-start: 0;
+}
+
+.topbar .tool-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset,
+    0 1px 2px rgba(0, 0, 0, .35);
+}
+
+.topbar .menu-btn {
+  height: 40px;
+  border-radius: 8px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset,
+    0 1px 2px rgba(0, 0, 0, .35);
+}
+
+.topbar .theme-toggle {
+  margin-inline-start: 0;
+}
+
+.topbar .theme-toggle button {
+  height: 40px;
+}
+
+.topbar .learning {
+  flex: 0 0 190px;
+  width: 190px;
+}
+
+.topbar.is-lean .now,
+.topbar.is-lean .now + .topbar-sep,
+.topbar.is-lean .osi,
+.topbar.is-lean .learning {
+  display: none;
+}
+
+/* 左栏：算法实验室式“章节 → 子课程”树。 */
+.workspace {
+  gap: 14px;
+  padding: 12px 0 0;
+}
+
+.workspace > .sidebar {
+  grid-row: 1 / 3;
+  padding: 0;
+  border-inline-start: 0;
+  background: transparent;
+}
+
+.sidebar .panel-head {
+  height: 42px;
+  gap: 10px;
+  padding: 0 8px 0 11px;
+  border-bottom: 0;
+}
+
+.sidebar .panel-title {
+  flex: 1;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 750;
+  letter-spacing: -.028em;
+}
+
+.sidebar .panel-head::before {
+  content: "";
+  flex: 0 0 16px;
+  width: 16px;
+  height: 13px;
+  border: 1.7px solid currentColor;
+  border-radius: 2px;
+  background: linear-gradient(currentColor, currentColor) 50% 50% / 7px 1.7px no-repeat;
+  color: var(--ink);
+}
+
+.sidebar .tabs {
+  height: 36px;
+  margin-top: 6px;
+  padding: 3px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--k-fill-fefeff);
+}
+
+.sidebar .tab {
+  border: 0;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.sidebar .tab.is-active {
+  background: var(--k-fill-f3f6fd);
+}
+
+.sidebar .tab-indicator {
+  display: none;
+}
+
+.sidebar .tab-count {
+  min-width: 18px;
+  background: transparent;
+  font-size: 10.5px;
+}
+
+.sidebar .tab.is-active .tab-count {
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.sidebar .proto-list {
+  margin: 6px 0 0;
+  padding: 0 0 12px;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.sidebar .proto {
+  margin-bottom: 1px;
+  border: 0;
+}
+
+.sidebar .proto-row {
+  height: 35px;
+  gap: 0;
+  padding: 0 6px 0 8px;
+  border: 0;
+  border-radius: 8px;
+}
+
+.sidebar .proto-row:hover,
+.sidebar .proto.has-lesson:not(.is-active) .proto-row:hover {
+  background: var(--hover, rgba(255, 255, 255, .06));
+}
+
+.sidebar .proto.is-active .proto-row {
+  border: 0;
+  border-radius: 8px;
+  background: var(--k-fill-f3f6fd);
+}
+
+.sidebar .status-dot {
+  display: none;
+}
+
+.sidebar .proto-text {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: 0;
+  overflow: hidden;
+}
+
+.sidebar .proto-name {
+  flex: 0 0 auto;
+  font-size: 13.8px;
+  line-height: 18px;
+  font-weight: 650;
+  letter-spacing: -.016em;
+}
+
+.sidebar .proto-full {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+.sidebar .proto-chev {
+  flex: 0 0 12px;
+  width: 12px;
+  transform: rotate(0);
+}
+
+.sidebar .proto.is-open .proto-chev {
+  transform: rotate(90deg);
+}
+
+.sidebar .steps-wrap {
+  margin-inline-start: 15px;
+}
+
+.sidebar .steps-clip {
+  position: relative;
+  padding-inline-start: 11px;
+}
+
+.sidebar .steps-clip::before {
+  content: "";
+  position: absolute;
+  inset-block: 0 7px;
+  inset-inline-start: 0;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.sidebar .steps {
+  gap: 1px;
+  margin-block: 1px 7px;
+  padding-block: 1px;
+}
+
+.sidebar .step {
+  position: relative;
+}
+
+.sidebar .step::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  inset-inline-start: -11px;
+  width: 8px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.sidebar .step-btn {
+  min-height: 33px;
+  gap: 9px;
+  padding: 5px 8px 5px 9px;
+  border-radius: 8px;
+}
+
+.sidebar .step-btn:hover {
+  background: var(--hover, rgba(255, 255, 255, .06));
+}
+
+.sidebar .step.is-active .step-btn {
+  background: var(--k-fill-f3f6fd);
+}
+
+.sidebar .step-num {
+  width: 17px;
+  height: 17px;
+  flex-basis: 17px;
+  border-radius: 50%;
+  font-size: 9.5px;
+}
+
+.sidebar .step-title {
+  font-size: 12.8px;
+  line-height: 16px;
+  font-weight: 580;
+  letter-spacing: -.012em;
+}
+
+.sidebar .step-desc {
+  font-size: 11px;
+  line-height: 14px;
+}
+
+@media (max-width: 1259.98px) {
+  .shell {
+    padding-inline: 10px;
+  }
+
+  .topbar .brand {
+    max-width: 240px;
+  }
+
+  .brand-text p {
+    display: none;
+  }
+
+  .topbar .osi {
+    display: none;
+  }
+
+  .topbar .now {
+    flex-basis: 180px;
+    margin-inline: 18px 8px;
+  }
+
+  .topbar .search-btn {
+    width: 210px;
+  }
+}
+
+@media (max-width: 1059.98px) {
+  .topbar .now,
+  .topbar .learning {
+    display: none;
+  }
+
+  .topbar .search-btn {
+    width: min(42vw, 300px);
+  }
+}
+
+@media (max-width: 899.98px) {
+  .shell {
+    grid-template-rows: 56px minmax(0, 1fr);
+    padding: 0 10px 10px;
+  }
+
+  .topbar {
+    height: 56px;
+  }
+
+  .topbar .brand {
+    max-width: none;
+  }
+
+  .topbar .logo-frame {
+    width: 38px;
+    height: 38px;
+  }
+
+  .topbar .logo-cube {
+    width: 26px;
+    height: 26px;
+  }
+
+  .brand-text h1 {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .topbar .topbar-tools {
+    gap: 6px;
+    margin-inline-start: 8px;
+  }
+
+  .topbar .search-btn {
+    flex: 0 0 40px;
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .topbar .search-btn .search-text,
+  .topbar .search-btn kbd {
+    display: none;
+  }
+
+  .topbar .view-tools {
+    gap: 6px;
+  }
+
+  .workspace {
+    padding-top: 8px;
+  }
+
+  .workspace > .sidebar {
+    width: min(330px, 88vw);
+    padding: 12px 10px calc(10px + env(safe-area-inset-bottom));
+    border-inline-end: 1px solid var(--line);
+    background: var(--bg);
+  }
+}
+
+@media (max-width: 639.98px) {
+  .brand-text h1 {
+    display: block;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar .view-tools {
+    display: none;
+  }
+}
+
+/* 3b. 桌面端保持算法实验室的一行顶栏，覆盖上游的矮屏/堆叠分支 ---------- */
+@media (min-width: 900px) {
+  .shell,
+  .is-stacked .shell {
+    height: 100vh;
+    grid-template-rows: 64px minmax(0, 1fr);
+    padding: 0 12px 10px 10px;
+    overflow: hidden;
+  }
+
+  .topbar,
+  .is-stacked .topbar {
+    flex-wrap: nowrap;
+    height: 64px;
+    row-gap: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .topbar::after,
+  .is-stacked .topbar::after {
+    display: none;
+  }
+
+  .topbar .brand,
+  .is-stacked .brand {
+    order: initial;
+    min-width: 0;
+    max-width: 390px;
+  }
+
+  .topbar .topbar-tools,
+  .is-stacked .topbar-tools {
+    display: flex;
+    order: initial;
+    flex: 1;
+    gap: 8px;
+    min-width: 0;
+    margin-inline-start: auto;
+  }
+
+  .topbar .search-btn,
+  .is-stacked .search-btn {
+    order: initial;
+    flex: 0 1 330px;
+    width: clamp(180px, 20vw, 330px);
+    min-width: 150px;
+    max-width: 330px;
+    height: 40px;
+  }
+
+  .topbar .view-tools,
+  .is-stacked .view-tools {
+    order: initial;
+    gap: 8px;
+    margin-inline-start: 0;
+  }
+
+  .topbar .list-btn,
+  .topbar .focus-btn,
+  .topbar .fullscreen-btn,
+  .is-stacked .list-btn,
+  .is-stacked .focus-btn,
+  .is-stacked .fullscreen-btn {
+    display: grid;
+  }
+
+  .topbar .menu-btn,
+  .is-stacked .menu-btn {
+    order: initial;
+    height: 40px;
+  }
+
+  .topbar .lang,
+  .is-stacked .lang {
+    order: initial;
+    margin-inline-start: 0;
+  }
+
+  .topbar .drawer-btn,
+  .is-stacked .drawer-btn {
+    display: none;
+  }
+
+  .topbar .theme-toggle,
+  .is-stacked .theme-toggle {
+    order: initial;
+    height: 40px;
+    margin-inline-start: 0;
+  }
+
+  .topbar .now,
+  .is-stacked .now {
+    order: initial;
+    flex: 0 1 230px;
+    width: auto;
+    min-width: 150px;
+    margin-inline: clamp(20px, 3vw, 46px) 12px;
+    overflow: visible;
+  }
+
+  .topbar .osi,
+  .is-stacked .osi {
+    order: initial;
+    flex: none;
+    width: 192px;
+    margin-inline: 0 18px;
+  }
+
+  .topbar .learning,
+  .is-stacked .learning {
+    order: initial;
+    flex: 0 0 190px;
+    width: 190px;
+    margin-inline-start: 0;
+  }
+
+  .topbar .topbar-sep,
+  .is-stacked .topbar-sep {
+    display: none;
+  }
+
+  .topbar.is-lean .now,
+  .topbar.is-lean .now + .topbar-sep,
+  .topbar.is-lean .osi,
+  .topbar.is-lean .learning {
+    display: none;
+  }
+
+  .topbar .now-label,
+  .topbar .osi-label,
+  .topbar .learning-label {
+    font-size: 10.5px;
+    letter-spacing: -.01em;
+  }
+
+  .topbar .now-title {
+    font-size: 13px;
+    line-height: 17px;
+    letter-spacing: -.012em;
+  }
+
+  .topbar .now-progress {
+    margin-top: 4px;
+  }
+
+  .topbar .now-step {
+    font-size: 10.5px;
+    letter-spacing: -.01em;
+  }
+
+  .is-stacked .workspace {
+    grid-template-columns: var(--list-w) minmax(0, 1fr) var(--details-w);
+    grid-template-rows: minmax(0, 1fr) 248px;
+    padding: 12px 0 0;
+  }
+
+  .is-stacked .workspace > .sidebar {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: var(--list-w);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    visibility: visible;
+  }
+
+  .is-stacked .workspace > .simulation {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .is-stacked .workspace > .overview {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .is-stacked .workspace > .packets {
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
+
+  .is-stacked .drawer-close {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1259.98px) {
+  .topbar .brand,
+  .is-stacked .brand {
+    max-width: 240px;
+  }
+
+  .topbar .now,
+  .is-stacked .now {
+    flex-basis: 180px;
+    margin-inline: 18px 8px;
+  }
+
+  .topbar .osi,
+  .is-stacked .osi {
+    display: none;
+  }
+
+  .topbar .search-btn,
+  .is-stacked .search-btn {
+    flex-basis: 210px;
+    width: 210px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1059.98px) {
+  .topbar .now,
+  .topbar .learning,
+  .is-stacked .now,
+  .is-stacked .learning {
+    display: none;
+  }
+
+  .topbar .search-btn,
+  .is-stacked .search-btn {
+    width: min(42vw, 300px);
+  }
+}
+
+/* 4. 隐藏顶栏「DESIGNED BY DilumSanjaya」 ---------------------------------
    只留空位，不改变顶栏其余元素顺序。credit 前后各有一条 .topbar-sep，
    用 :has() 精确去掉紧邻 credit 的那一条，避免留下悬空分隔线。 */
 .topbar-tools .credit,
