@@ -7,6 +7,7 @@
 
   var DB = window.SEC_BLOG || { config: {}, notes: [], categories: [], tags: [], stats: {} };
   var NOTES = DB.notes || [];
+  var CHANGELOG = Array.isArray(DB.changelog) ? DB.changelog : [];
   var BACKLINKS = DB.backlinks || {};   // slug -> [引用它的 slug]
   var BROKEN = DB.broken || {};         // slug -> [尚未创建的链接标题]
 
@@ -246,7 +247,8 @@
     if (head === 'notes') return { name: 'notes' };
     if (head === 'category') return { name: 'notes', category: parts.slice(1).join('/') };
     if (head === 'tag') return { name: 'notes', tag: parts.slice(1).join('/') };
-    if (head === 'archive' || head === 'tags' ) return { name: head };
+    if (head === 'archive' || head === 'tags') return { name: head };
+    if (head === 'changelog') return { name: 'changelog' };
     if (head === 'page') return { name: 'home' };
     if (['tools', 'categories', 'links', 'about'].indexOf(head) !== -1) return { name: head };
     return { name: 'home' };
@@ -449,9 +451,9 @@
     'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
   function viewArchive() {
-    if (!NOTES.length) return '<div class="empty"><b>暂无笔记</b></div>';
+    if (!NOTES.length) return '<article class="public-page archive-page animate"><div class="empty"><b>暂无笔记</b></div></article>';
 
-    /* 年 → 月 → 日 三级：年、月只做分组，具体条目点开月份才出现 */
+    /* 年 → 月 → 日：年份和月份负责分组，日期与标题在月份内展示。 */
     var sorted = NOTES.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     var years = {};
     sorted.forEach(function (n) {
@@ -463,7 +465,19 @@
       (yg.months[m] = yg.months[m] || []).push(n);
     });
 
-    var out = ['<div class="list-head animate"><h2>归档 <span class="badge">' + NOTES.length + '</span></h2></div>'];
+    var latestMonth = String(sorted[0].date).slice(0, 7);
+    var brand = esc(CONFIG.brand || "Deus's Blog");
+    var out = [
+      '<article class="public-page archive-page animate">',
+        '<header>',
+          '<nav class="crumbs" aria-label="当前位置"><a href="#/">' + brand + '</a>' +
+            '<span aria-hidden="true"> / </span><span aria-current="page">归档</span></nav>',
+          '<h1>归档</h1>',
+          '<div class="page-overview archive-overview"><p>共 ' + fmtNum(NOTES.length) + ' 篇</p>' +
+            '<a href="#/notes">浏览全部笔记 →</a></div>',
+        '</header>',
+        '<div class="archive-list">'
+    ];
 
     Object.keys(years).sort(function (a, b) { return b - a; }).forEach(function (y) {
       var yg = years[y];
@@ -471,23 +485,26 @@
 
       out.push(
         '<section class="archive-year animate">' +
-          '<div class="year-title">' + y +
-            '<span class="year-count">' + yg.count + ' 篇 · ' + months.length + ' 个月</span>' +
-          '</div>'
+          '<h2 class="year-title">' + y + '</h2>'
       );
 
       months.forEach(function (m) {
         var key = y + '-' + m;
         var list = yg.months[m];
-        var open = state.openMonths[key] === true;
+        var latest = key === latestMonth;
+        var open = latest || state.openMonths[key] === true;
+        var headInner =
+          '<span class="arch-caret">' + CARET_SVG + '</span>' +
+          '<span class="arch-m">' + Number(m) + ' 月</span>' +
+          '<span class="arch-count">' + list.length + ' 篇</span>';
+        var head = latest
+          ? '<div class="arch-month-head is-latest" role="heading" aria-level="3">' + headInner + '</div>'
+          : '<button class="arch-month-head" type="button" data-toggle-month="' + key + '" ' +
+              'aria-expanded="' + open + '" aria-controls="arch-' + key + '">' + headInner + '</button>';
+
         out.push(
-          '<div class="arch-month' + (open ? ' is-open' : '') + '" data-month="' + key + '">' +
-            '<button class="arch-month-head" type="button" data-toggle-month="' + key + '" ' +
-              'aria-expanded="' + open + '" aria-controls="arch-' + key + '">' +
-              '<span class="arch-caret">' + CARET_SVG + '</span>' +
-              '<span class="arch-m">' + Number(m) + ' 月</span>' +
-              '<span class="arch-count">' + list.length + ' 篇</span>' +
-            '</button>' +
+          '<div class="arch-month' + (open ? ' is-open' : '') + (latest ? ' is-latest' : '') + '" data-month="' + key + '">' +
+            head +
             '<div class="arch-items" id="arch-' + key + '">' +
               list.map(function (n) {
                 return '<a class="arch-item" href="#/note/' + encodeURIComponent(n.slug) + '">' +
@@ -504,22 +521,26 @@
       out.push('</section>');
     });
 
+    out.push('</div></article>');
     return out.join('');
   }
 
   /* ------------------------------------------------------------
-     视图：标签
+     视图：工具
+     数据全来自 TOOLS，新增工具不用动这里。
      ------------------------------------------------------------ */
-  /* 工具页：一方一格。数据全来自 TOOLS，新增工具不用动这里。 */
   function viewTools() {
+    var brand = esc(CONFIG.brand || "Deus's Blog");
     var out = [
-      '<section class="hero animate">' +
-        '<div class="hero-inner">' +
-          '<h1>一些有意思的工具</h1>' +
-          '<p>这里收集了一些优秀的工具，帮助学习与理解计算机有关知识</p>' +
-        '</div>' +
-      '</section>',
-      '<div class="tool-grid">'
+      '<article class="public-page tools-page animate">',
+        '<header>',
+          '<nav class="crumbs" aria-label="当前位置"><a href="#/">' + brand + '</a>' +
+            '<span aria-hidden="true"> / </span><span aria-current="page">工具</span></nav>',
+          '<h1>一些有意思的工具</h1>',
+          '<div class="page-overview tools-overview"><p>这里收集了一些优秀的工具，帮助学习与理解计算机有关知识</p>' +
+            '<span>共 ' + TOOLS.length + ' 个工具</span></div>',
+        '</header>',
+        '<div class="tool-grid">'
     ];
 
     TOOLS.forEach(function (t) {
@@ -537,10 +558,13 @@
       );
     });
 
-    out.push('</div>');
+    out.push('</div></article>');
     return out.join('');
   }
 
+  /* ------------------------------------------------------------
+     视图：标签
+     ------------------------------------------------------------ */
   function viewTags() {
     var tags = (DB.tags || []).slice().sort(function (a, b) {
       return a[0].localeCompare(b[0], 'zh-CN', { sensitivity: 'base', numeric: true });
@@ -568,6 +592,52 @@
       '<a href="#/categories">所有分类 →</a></div></header>' +
       (cloud ? '<ul class="topic-cloud" aria-label="按笔记数量显示大小的标签云">' + cloud + '</ul>'
         : '<p class="component-status">暂无标签。</p>') + '</article>';
+  }
+
+  /* ------------------------------------------------------------
+     视图：更新日志
+     数据由 build.py 从 data/changelog.json 校验并写入，
+     这里只负责按版本倒序呈现，不再接受任何未规范化字段。
+     ------------------------------------------------------------ */
+  function viewChangelog() {
+    var entries = CHANGELOG.filter(function (entry) {
+      return entry && entry.version && entry.date && entry.title;
+    });
+    var latest = entries.length ? entries[0].version : '';
+    var list = entries.map(function (entry, index) {
+      var changes = Array.isArray(entry.changes) ? entry.changes : [];
+      return '<li class="changelog-entry animate">' +
+        '<div class="changelog-marker" aria-hidden="true"></div>' +
+        '<article class="changelog-card">' +
+          '<header class="changelog-head">' +
+            '<div class="changelog-version-line">' +
+              '<strong class="changelog-version">' + esc(entry.version) + '</strong>' +
+              (index === 0 ? '<span class="changelog-latest">最新</span>' : '') +
+            '</div>' +
+            '<time class="changelog-date" datetime="' + escAttr(entry.date) + '">' +
+              esc(longDate(entry.date)) + '</time>' +
+          '</header>' +
+          '<h2>' + esc(entry.title) + '</h2>' +
+          (entry.summary ? '<p class="changelog-summary">' + esc(entry.summary) + '</p>' : '') +
+          (changes.length ? '<ul class="changelog-changes">' + changes.map(function (change) {
+            return '<li>' + esc(change) + '</li>';
+          }).join('') + '</ul>' : '') +
+        '</article>' +
+      '</li>';
+    }).join('');
+
+    return '<article class="public-page changelog-page">' +
+      '<header>' +
+        '<nav class="crumbs" aria-label="当前位置"><a href="#/">' + esc(CONFIG.brand || "Deus's Blog") +
+          '</a><span aria-hidden="true"> / </span><span aria-current="page">更新日志</span></nav>' +
+        '<h1>更新日志</h1>' +
+        '<div class="page-overview"><p>记录每一次功能迭代、修复与体验改进。</p>' +
+          '<span>' + (entries.length ? '共 ' + fmtNum(entries.length) + ' 个版本 · 最新 ' + esc(latest)
+            : '暂无版本记录') + '</span></div>' +
+      '</header>' +
+      (list ? '<ol class="changelog-list" aria-label="版本更新记录">' + list + '</ol>'
+        : '<div class="changelog-empty"><strong>还没有更新日志</strong><p>在管理端点击「更新日志」写下第一个版本。</p></div>') +
+    '</article>';
   }
 
   /* ------------------------------------------------------------
@@ -764,13 +834,14 @@
   var pageVT = false;
   var lastIdx = -1;
 
-  /* 顶栏顺序即页面序：首页 0 / 笔记库 1 / 工具 2。
+  /* 顶栏顺序即页面序：首页 0 / 笔记库 1 / 更新日志 2 / 工具 3。
      推拉方向只由序号差决定，不管用户是从顶栏、卡片还是浏览器前进后退进来的：
      序号变大就「新页从右推入」，变小就「旧页向右退出」，三个页面两两之间全覆盖。
      详情页/归档/标签与笔记库同序（1），所以库内跳转不触发整页推拉。 */
   function pageIndex(r) {
     if (r.name === 'home' && !state.q) return 0;
-    if (r.name === 'tools') return 2;
+    if (r.name === 'changelog') return 2;
+    if (r.name === 'tools') return 3;
     if (isLibRoute(r)) return 1;
     return -1;
   }
@@ -905,6 +976,7 @@
     if (isNotesCtx && window.innerWidth > 1100 && document.body.classList.contains('nav-open')) openNav(false);
     /* 工具页：独立单列版式，不显示笔记库侧栏 */
     document.body.classList.toggle('is-tools', route.name === 'tools');
+    document.body.classList.toggle('is-archive', route.name === 'archive');
     /* 回到首页就复位，下次再进库时侧栏数字重新滚一次 */
     if (!isNotesCtx) state.statPlayed = false;
     playSiteNotice();
@@ -940,6 +1012,7 @@
     if (route.name === 'note') html = viewPost(route, note);
     else if (route.name === 'archive') html = viewArchive();
     else if (route.name === 'tags') html = viewTags();
+    else if (route.name === 'changelog') html = viewChangelog();
     else if (route.name === 'tools') html = viewTools();
     else if (isNotesView) html = viewNotes(route);
     else if (isHome || !window.DeusSite) html = viewHome();
@@ -985,8 +1058,12 @@
         spyToc(headings);
       }
       document.title = note.title + ' · ' + CONFIG.title;
+    } else if (route.name === 'changelog') {
+      document.title = '更新日志 · ' + CONFIG.title;
     } else if (route.name === 'tools') {
       document.title = '一些有意思的工具 · ' + CONFIG.title;
+    } else if (route.name === 'archive') {
+      document.title = '归档 · ' + CONFIG.title;
     } else if (route.name === 'tags') {
       document.title = '标签 · ' + CONFIG.title;
     } else if (isHome || isNotesCtx || isNotesView) {

@@ -380,7 +380,6 @@ mark { background: var(--mark-bg); color: var(--mark-fg); border-radius: 3px; pa
   font-family: var(--font-mono); font-size: 21px; color: var(--accent);
   margin: 26px 0 14px; font-weight: 600;
 }
-.year-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 .arch-item {
   display: flex; gap: 16px; align-items: baseline;
   padding: 9px 12px; border-radius: var(--radius-sm);
