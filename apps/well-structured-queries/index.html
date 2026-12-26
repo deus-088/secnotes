@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- meta -->
+    <title>Well-Structured Queries · Learn SQL by watching it run</title>
+    <meta name="description" content="Learn SQL by watching it run: every step shows the database, the query result and the app built from it, animated as the data and the query change. 57 lessons in 9 chapters, 278 steps." />
+    <link rel="canonical" href="https://well-structured-queries.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Well-Structured Queries" />
+    <meta property="og:title" content="Well-Structured Queries · Learn SQL by watching it run" />
+    <meta property="og:description" content="Learn SQL by watching it run: every step shows the database, the query result and the app built from it, animated as the data and the query change. 57 lessons in 9 chapters, 278 steps." />
+    <meta property="og:url" content="https://well-structured-queries.vercel.app/" />
+    <meta property="og:image" content="https://well-structured-queries.vercel.app/og/well-structured-queries.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Well-Structured Queries: a database, a query result and an app, side by side" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Well-Structured Queries · Learn SQL by watching it run" />
+    <meta name="twitter:description" content="Learn SQL by watching it run: every step shows the database, the query result and the app built from it, animated as the data and the query change. 57 lessons in 9 chapters, 278 steps." />
+    <meta name="twitter:image" content="https://well-structured-queries.vercel.app/og/well-structured-queries.jpg" />
+    <meta name="twitter:creator" content="@DilumSanjaya" />
+    <!-- /meta -->
+    <meta name="theme-color" content="#f3f0e9" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <script src="./wsq-defaults.js"></script>
+    <script type="module" crossorigin src="./assets/index-CfNQlW8N.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BppmqLjf.css">
+    <link rel="stylesheet" href="./wsq-overrides.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript><p style="font: 16px system-ui, sans-serif; padding: 24px">Well-Structured Queries is an interactive course and needs JavaScript to run.</p></noscript>
+    <!-- local mirror: link back to the blog (not part of upstream) -->
+    <style>
+      .wks-back {
+        position: fixed; left: 6px; bottom: 6px; z-index: 2147483000;
+        display: inline-flex; align-items: center; gap: 0; height: 22px; padding: 0 6px;
+        border-radius: 11px; text-decoration: none; overflow: hidden;
+        font: 600 11px/1 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+        color: #fff; background: rgba(24, 22, 20, .48);
+        opacity: .45; transition: opacity .18s ease, gap .18s ease;
+      }
+      .wks-back span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .2s ease; }
+      .wks-back:hover, .wks-back:focus-visible { opacity: 1; gap: 4px; }
+      .wks-back:hover span, .wks-back:focus-visible span { max-width: 80px; }
+    </style>
+    <a class="wks-back" href="../../index.html#/tools" title="回到 SecNotes 工具页">←<span>返回博客</span></a>
+
+    <!-- local mirror: file:// 下浏览器不允许加载 ES module，给一句人话解释而不是白屏 -->
+    <script>
+      if (location.protocol === 'file:') {
+        document.addEventListener('DOMContentLoaded', function () {
+          var n = document.getElementById('wks-file-notice');
+          if (n) n.hidden = false;
+        });
+      }
+    </script>
+    <div id="wks-file-notice" hidden style="position:fixed;inset:0;z-index:2147483001;padding:18vh 40px 40px;box-sizing:border-box;background:#f3f0e9;color:#1d1b18;font:15px/1.7 system-ui,-apple-system,'Microsoft YaHei',sans-serif;text-align:center">
+      <div style="max-width:520px;margin:0 auto;text-align:left">
+        <h1 style="font-size:22px;margin:0 0 14px">这个课程需要 HTTP 环境</h1>
+        <p style="margin:0 0 14px">浏览器不允许 <code>file://</code> 页面加载 ES module，所以直接双击打开只会是白屏。</p>
+        <p style="margin:0;padding:12px 14px;border-radius:10px;background:rgba(0,0,0,.06);font-family:ui-monospace,Consolas,monospace;font-size:13px;text-align:left">
+          cd 博客根目录<br>
+          python -m http.server 8080<br>
+          打开 http://127.0.0.1:8080/apps/well-structured-queries/
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

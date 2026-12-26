@@ -109,7 +109,6 @@ input {
 .sequence,
 .ins-bar,
 .hx-row,
-.brand-text h1,
 .proto-name,
 .step-num,
 kbd {
@@ -821,3 +820,54 @@ kbd {
    用 :has() 精确去掉紧邻 credit 的那一条，避免留下悬空分隔线。 */
 .topbar-tools .credit,
 .topbar-tools .topbar-sep:has(+ .credit) { display: none; }
+
+/* 5. 顶栏三段式：品牌靠左 / 搜索居中 / 工具靠右 ---------------------------
+   中间的学习状态块（.now / .osi / .learning）不再展示，腾出正中间的搜索位。
+   搜索用「绝对定位 + auto 外边距」居中：不依赖 transform，也不改动上游的
+   宽度断点（窄屏时上游仍会把搜索收成图标按钮）。 */
+.topbar {
+  position: relative;
+}
+
+.topbar .now,
+.topbar .osi,
+.topbar .learning {
+  display: none;
+}
+
+.topbar .topbar-tools {
+  margin-inline-start: auto;
+  justify-content: flex-end;
+}
+
+.topbar .search-btn {
+  position: absolute;
+  inset-inline: 0;
+  inset-block: 0;
+  margin-inline: auto;
+  margin-block: auto;
+  width: clamp(200px, 26vw, 360px);
+  height: 40px;
+}
+
+/* 6. 站名固定为中文，不随界面语言变化 ------------------------------------
+   文案由 pe-defaults.js 写入 h1（英文站名是 h1 文本 + em 拼出来的，直接换
+   textContent）。这里不用 ::after 也不是把 h1 字号归零——上游有一段自动
+   fit 逻辑，会把顶栏副标题按 h1 的实测宽度压成 0 号字，字号归零后副标题
+   会跟着消失。只接管字形，字号仍交给上游的 --layout 断点。 */
+.topbar .brand .brand-text h1 {
+  font-family: var(--font-sans);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+/* 7. 语言只留中文与英语 -------------------------------------------------
+   其它语言的分包已从站点里删除，菜单项一并隐藏，避免点出 404。
+   上游用 --rows 控制菜单行数（22 项两列 = 11 行），两项时收敛成一行。 */
+.lang-grid {
+  --rows: 1 !important;
+}
+
+[data-lang]:not([data-lang="en"]):not([data-lang="zh"]):not([data-lang="zh-Hans"]) {
+  display: none !important;
+}

@@ -1,0 +1,5 @@
+# apps/ 下是第三方站点的静态镜像，按上游字节原样保存。
+# Windows 上 core.autocrlf=true 会在检出时把 LF 改成 CRLF，那样
+# upstream-manifest.json 里记录的 sha256 就对不上了（且 JS/CSS 属于构建产物，
+# 不该被本地换行策略改写）。因此这里一律关闭文本转换。
+* -text

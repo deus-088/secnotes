@@ -1,0 +1,66 @@
+/* ============================================================================
+   Algo Lab — 站内整合覆盖
+   ----------------------------------------------------------------------------
+   1) 顶栏三段式：品牌靠左 / 搜索居中 / 工具靠右；中间的类别按钮（学习）整条
+      不再展示。搜索用「绝对定位 + auto 外边距」居中，不用 transform，免得和
+      上游的悬停位移、窄屏收缩等规则打架。
+   2) 站名固定为中文「算法可视化实验室」，不随界面语言变化：图标
+      （.brand__mark）保持原样，只把文字换成中文（上游是 Algo <mark>Lab</mark>）。
+   3) 语言只留中文与英语：其它语言的数据文件已从站点里删除，菜单项一并隐藏。
+   升级上游构建产物时复核本文件即可。
+   ========================================================================== */
+
+/* 1. 顶栏三段式 --------------------------------------------------------- */
+.topbar {
+  position: relative;
+}
+
+.topbar nav.nav {
+  display: none;
+}
+
+.topbar__tools {
+  margin-inline-start: auto;
+  justify-content: flex-end;
+}
+
+.topbar .search {
+  position: absolute;
+  inset-inline: 0;
+  inset-block: 0;
+  margin-inline: auto;
+  margin-block: auto;
+  width: clamp(200px, 26vw, 360px);
+  height: 40px;
+}
+
+/* 2. 站名固定为中文 ----------------------------------------------------- */
+.brand__name {
+  font-size: 0;
+}
+
+.brand__name > * {
+  display: none;
+}
+
+.brand__name::after {
+  content: "算法可视化实验室";
+  font-size: 19px;
+  font-weight: 780;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+/* 3. 语言只留中文与英语 ------------------------------------------------- */
+.langs__list {
+  --rows: 1 !important;
+}
+
+[data-code]:not([data-code="en"]):not([data-code="zh"]):not([data-code="zh-Hans"]) {
+  display: none !important;
+}
+
+/* 语言项外面还包着一层 li[role=presentation]，只隐藏按钮会留下空格子 */
+.langs__list > li:has(> .langs__item[data-code]:not([data-code="en"]):not([data-code="zh"]):not([data-code="zh-Hans"])) {
+  display: none;
+}

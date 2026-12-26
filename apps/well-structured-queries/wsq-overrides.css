@@ -1,0 +1,110 @@
+/* ============================================================================
+   Well-Structured Queries — 站内整合覆盖
+   ----------------------------------------------------------------------------
+   1) 深色主题的黑灰层级对齐算法实验室（apps/byte-sized-algorithms）：
+      页面 #0b0c0e、面板 #0f1012、次级 #141518、抬升 #1a1b1f、边框 #24262b。
+      做法与 protocol-explorer/assets/pe-overrides.css 一致——只中和上游偏暖的
+      中性表面令牌（bg / surface / line 一族），强调色（accent / a / b / c）
+      原样保留，图表和 SQL 高亮不受影响。
+      浅色主题一行不动。
+   2) 顶栏只留「学习」：上游 练习 / 速查表 / 挑战 / 进度 都是未完成的占位
+      （data-soon），在博客里没必要露出来，隐藏即可，不动上游 JS。
+   3) 顶栏作者署名（.credit）隐藏，规则同 protocol-explorer。
+   升级上游构建产物时复核本文件即可。
+   ========================================================================== */
+
+/* 1. 深色：黑灰层级对齐算法实验室 ---------------------------------------- */
+:root[data-theme="dark"] {
+  --bg: #0b0c0e;
+  --surface: #0f1012;
+  --surface-2: #141518;
+  --surface-3: #1a1b1f;
+  --halo: #141518;
+  --face: #141518;
+  --ui-face: #141518;
+  --row-idle: #1a1b1f;
+  --line: #22242a;
+  --line-2: #2f3238;
+  --code-bg: #0a0b0d;
+  --code-line: #141518;
+
+  /* 中性文字同步去暖，否则黑底上会泛黄 */
+  --ink: #eceef1;
+  --ink-2: #b9bec7;
+  --muted: #8b9099;
+  --faint: #5b6069;
+  --edge: #a8adb6;
+  --null: #9aa0a8;
+}
+
+/* 2. 顶栏三段式：品牌靠左 / 搜索居中 / 工具靠右 ---------------------------
+   中间的类别按钮（学习 / 练习 / 速查表 / 挑战 / 进度）整条不再展示。
+   搜索用「绝对定位 + auto 外边距」居中，不用 transform，免得和上游的
+   悬停位移、窄屏收成图标等规则打架。 */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  transition: box-shadow .18s ease;
+}
+
+.top nav.tabs {
+  display: none;
+}
+
+.top-right {
+  margin-inline-start: auto;
+  justify-content: flex-end;
+}
+
+.top .search {
+  position: absolute;
+  inset-inline: 0;
+  inset-block: 0;
+  margin-inline: auto;
+  margin-block: auto;
+  width: clamp(200px, 26vw, 360px);
+  height: 38px;
+}
+
+/* 3. 顶栏作者署名 ------------------------------------------------------- */
+.top .credit {
+  display: none;
+}
+
+/* 4. 悬浮效果：鼠标移到顶栏上时轻微抬起 ---------------------------------
+   默认状态仍是文档流里的一条普通顶栏，不设 fixed / 负边距，
+   因此后方内容不会被遮住；只有 hover 时才多一层投影作为反馈。 */
+.top:hover {
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, .55);
+}
+
+/* 5. 站名固定为中文，不随界面语言变化 ------------------------------------
+   图标保持原样，只替换文字。上游把站名拆成文本节点 + .brand-chip，
+   这里归零字号隐藏文字节点、单独隐藏 .brand-chip，再用 ::after 写入。 */
+.brand-name {
+  font-size: 0;
+}
+
+.brand-name > * {
+  display: none;
+}
+
+.brand-name::after {
+  content: "图解SQL数据库";
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+/* 6. 语言只留中文与英语 -------------------------------------------------
+   其它语言的数据文件已从站点里删除，菜单项一并隐藏，避免点出 404。
+   菜单容器用 --rows 控制行数，两项时收敛成一行。 */
+.lang-menu {
+  --rows: 1 !important;
+}
+
+[data-lang]:not([data-lang="en"]):not([data-lang="zh"]):not([data-lang="zh-Hans"]) {
+  display: none !important;
+}

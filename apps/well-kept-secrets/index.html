@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Well-Kept Secrets</title>
+    <meta name="description" content="A visual explainer of how the world’s systems are kept secure, and what could break them: from the first secret codes to HTTPS, Bitcoin, power grids, AI and quantum computers, each an animated diagram you step through." />
+    <meta name="author" content="Dilum Sanjaya" />
+    <link rel="canonical" href="https://well-kept-secrets.vercel.app/" />
+
+    <!-- icons and the browser's toolbar colour (switched with the theme in src/main.js);
+         the favicon is public/favicon.svg written into the page (see vite.config.js), one request fewer -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10.2 14.2V10.4A5.8 5.8 0 0 1 21.8 10.4V14.2' fill='none' stroke='%231d1b18' stroke-width='2.6' stroke-linecap='round'/%3E%3Crect x='5.4' y='13.6' width='21.2' height='15.4' rx='3.4' fill='%23f6cd82' stroke='%231d1b18' stroke-width='2'/%3E%3Ccircle cx='16' cy='19.8' r='2.2' fill='%231d1b18'/%3E%3Cpath d='M16 21.2V24.6' stroke='%231d1b18' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <meta name="theme-color" content="#f4ebe0" />
+
+    <!-- link previews: Open Graph (Facebook, LinkedIn, Slack, Discord, iMessage…) and X -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Well-Kept Secrets" />
+    <meta property="og:title" content="Well-Kept Secrets" />
+    <meta property="og:description" content="A visual explainer of how the world’s systems are kept secure, and what could break them: from the first secret codes to HTTPS, Bitcoin, power grids, AI and quantum computers, each an animated diagram you step through." />
+    <meta property="og:url" content="https://well-kept-secrets.vercel.app/" />
+    <meta property="og:image" content="https://well-kept-secrets.vercel.app/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Well-Kept Secrets: an isometric diagram" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@DilumSanjaya" />
+    <meta name="twitter:title" content="Well-Kept Secrets" />
+    <meta name="twitter:description" content="A visual explainer of how the world’s systems are kept secure, and what could break them: from the first secret codes to HTTPS, Bitcoin, power grids, AI and quantum computers, each an animated diagram you step through." />
+    <meta name="twitter:image" content="https://well-kept-secrets.vercel.app/og.jpg" />
+    <meta name="twitter:image:alt" content="Well-Kept Secrets: an isometric diagram" />
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Well-Kept Secrets","description":"A visual explainer of how the world’s systems are kept secure, and what could break them: from the first secret codes to HTTPS, Bitcoin, power grids, AI and quantum computers, each an animated diagram you step through.","url":"https://well-kept-secrets.vercel.app/","image":"https://well-kept-secrets.vercel.app/og.jpg","inLanguage":["en","ar","de","el","es","fr","he","hi","id","it","ja","ko","nl","pl","pt","ru","tr","uk","vi","zh-Hans","zh-Hant"],"isAccessibleForFree":true,"educationalLevel":"Beginner to advanced","author":{"@type":"Person","name":"Dilum Sanjaya","url":"https://x.com/DilumSanjaya"},"provider":{"@type":"Person","name":"Dilum Sanjaya","url":"https://x.com/DilumSanjaya"}}</script>
+    <script src="./wks-defaults.js"></script>
+    <script>
+      // Paper (light) unless the reader chose Midnight (dark); applied before the first paint, so the page never flashes
+      try {
+        if (JSON.parse(localStorage.getItem('wks:scheme')) === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch (e) {}
+      // The language: ?lang= in the link, else the one the reader picked, else the first of the
+      // browser's languages the course speaks (es-MX → es, zh-TW → zh-Hant), else English.
+      // A language found this way isn't stored, so a later choice from the menu still wins.
+      // src/main.js (pickLang) reads the answer from data-start-lang.
+      try {
+        var LANGS = ["en","ar","de","el","es","fr","he","hi","id","it","ja","ko","nl","pl","pt","ru","tr","uk","vi","zh-Hans","zh-Hant"];
+        var fromBrowser = function () {
+          var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+          for (var i = 0; i < prefs.length; i++) {
+            var tag = String(prefs[i]).toLowerCase().replace(/_/g, '-');
+            var base = tag.split('-')[0];
+            var id =
+              base === 'zh' ? (/-(hant|tw|hk|mo)(-|$)/.test(tag) ? 'zh-Hant' : 'zh-Hans')
+              : base === 'yue' ? 'zh-Hant'
+              : base === 'iw' ? 'he' // old codes some systems still send
+              : base === 'in' ? 'id'
+              : base;
+            if (LANGS.indexOf(id) >= 0) return id;
+          }
+          return 'en';
+        };
+        var stored = null;
+        try {
+          stored = JSON.parse(localStorage.getItem('wks:lang'));
+        } catch (e) {}
+        var lang = new URLSearchParams(location.search).get('lang') || stored || fromBrowser();
+        if (LANGS.indexOf(lang) < 0) lang = 'en';
+        document.documentElement.dataset.startLang = lang;
+        // another language loads its words first: keep the page hidden until then (see boot() in src/main.js)
+        if (lang !== 'en') {
+          document.documentElement.lang = lang;
+          document.documentElement.dataset.langPending = '1';
+          if (lang === 'ar' || lang === 'he') document.documentElement.dir = 'rtl';
+        }
+      } catch (e) {}
+      // pick the layout before the first paint too (same rule as fitWindow in src/main.js)
+      var w = innerWidth, h = innerHeight;
+      document.documentElement.dataset.layout = w >= 1200 && h >= 560 ? 'desktop' : w >= 960 && h >= 600 ? 'tablet' : 'stack';
+    </script>
+    <script type="module" crossorigin src="./assets/index-BOXfxVzk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-6jFTgAKq.css">
+    <link rel="stylesheet" href="./wks-overrides.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>
+      <div style="max-width: 560px; margin: 15vh auto; padding: 0 24px; font: 15px/1.5 ui-monospace, Menlo, monospace; color: #1d1b18">
+        <h1 style="font-size: 24px">Well-Kept Secrets</h1>
+        <p>A visual explainer of how the world’s systems are kept secure, and what could break them: from the first secret codes to HTTPS, Bitcoin, power grids, AI and quantum computers, each an animated diagram you step through. It needs JavaScript to run — please turn it on and reload.</p>
+      </div>
+    </noscript>
+    <!-- local mirror: link back to the blog (not part of upstream) -->
+    <style>
+      .wks-back {
+        position: fixed; left: 6px; bottom: 6px; z-index: 2147483000;
+        display: inline-flex; align-items: center; gap: 0; height: 22px; padding: 0 6px;
+        border-radius: 11px; text-decoration: none; overflow: hidden;
+        font: 600 11px/1 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+        color: #fff; background: rgba(24, 22, 20, .48);
+        opacity: .45; transition: opacity .18s ease, gap .18s ease;
+      }
+      .wks-back span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .2s ease; }
+      .wks-back:hover, .wks-back:focus-visible { opacity: 1; gap: 4px; }
+      .wks-back:hover span, .wks-back:focus-visible span { max-width: 80px; }
+    </style>
+    <a class="wks-back" href="../../index.html#/tools" title="回到 SecNotes 工具页">←<span>返回博客</span></a>
+
+    <!-- local mirror: file:// 下浏览器不允许加载 ES module，给一句人话解释而不是白屏 -->
+    <script>
+      if (location.protocol === 'file:') {
+        document.addEventListener('DOMContentLoaded', function () {
+          var n = document.getElementById('wks-file-notice');
+          if (n) n.hidden = false;
+        });
+      }
+    </script>
+    <div id="wks-file-notice" hidden style="position:fixed;inset:0;z-index:2147483001;padding:18vh 40px 40px;box-sizing:border-box;background:#f4ebe0;color:#1d1b18;font:15px/1.7 system-ui,-apple-system,'Microsoft YaHei',sans-serif;text-align:center">
+      <div style="max-width:520px;margin:0 auto;text-align:left">
+        <h1 style="font-size:22px;margin:0 0 14px">这个课程需要 HTTP 环境</h1>
+        <p style="margin:0 0 14px">浏览器不允许 <code>file://</code> 页面加载 ES module，所以直接双击打开只会是白屏。</p>
+        <p style="margin:0;padding:12px 14px;border-radius:10px;background:rgba(0,0,0,.06);font-family:ui-monospace,Consolas,monospace;font-size:13px;text-align:left">
+          cd 博客根目录<br>
+          python -m http.server 8080<br>
+          打开 http://127.0.0.1:8080/apps/well-kept-secrets/
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

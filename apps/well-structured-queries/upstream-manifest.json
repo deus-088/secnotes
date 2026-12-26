@@ -1,0 +1,132 @@
+{
+  "origin": "https://well-structured-queries.vercel.app/",
+  "mirroredAt": "2026-12-08",
+  "note": "静态镜像：原站为 Vite 构建的纯前端应用，无后端接口。",
+  "assets": [
+    {
+      "path": "apple-touch-icon.png",
+      "bytes": 10018,
+      "sha256": "c1932d8e29149813dfc687d0eebd02bb892baee40d45b4ef39b0a001bc224872"
+    },
+    {
+      "path": "assets/index-BppmqLjf.css",
+      "bytes": 60893,
+      "sha256": "482de47cc5d6319b1502d77f62e2899b21c4484299f8c0cacf5c2dbe90d1eed8"
+    },
+    {
+      "path": "assets/index-CfNQlW8N.js",
+      "bytes": 402085,
+      "sha256": "7f3580f751265e4f11c921794d8588c85fe5c9104cce4897ff6e6ec0d14208b4"
+    },
+    {
+      "path": "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "bytes": 85068,
+      "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+    },
+    {
+      "path": "assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    {
+      "path": "assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2",
+      "bytes": 15196,
+      "sha256": "79bfdab9ba467e26eea4122e6f2567e188dd8a09a8c730d501fc487c4ab99c6e"
+    },
+    {
+      "path": "assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+      "bytes": 40404,
+      "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+    },
+    {
+      "path": "assets/patterns-BWNGy5xS.js",
+      "bytes": 3378,
+      "sha256": "520ae9bbf14f3982aa1f8ab927bffaec87a565f69eaef1093191a06100aa6880"
+    },
+    {
+      "path": "assets/zh-Hans-CzWIL8FJ.js",
+      "bytes": 135256,
+      "sha256": "d5ffd7603a3d75fe3e88f5861fd0dc104d1b60c4a2fe59bcd6922dcab42a703c"
+    },
+    {
+      "path": "favicon-32.png",
+      "bytes": 1252,
+      "sha256": "325ae85514d362d3c3230d42c3688ed38f95e083840a5044aeb71b8ab230805f"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 302,
+      "sha256": "4c7a30011da87f0ea4e27e31e3553b68455fa8b1b0b42d736f0306589514836e"
+    },
+    {
+      "path": "icon-192.png",
+      "bytes": 6119,
+      "sha256": "9f4f8a01dd8a292611571c529cde961e02cd2b4442b9ec23e9f2ee1e0008e77d"
+    },
+    {
+      "path": "icon-512.png",
+      "bytes": 26640,
+      "sha256": "2c7e7e31e71312aedd8a525df60cd9af4f4f08611d3efc382898cb582cef00cb"
+    },
+    {
+      "path": "icon-maskable-512.png",
+      "bytes": 19536,
+      "sha256": "5c16ddba7ade2b0fc85a449631dec39b615ac6996ac40cd88ece6cace474ba97"
+    },
+    {
+      "path": "index.html",
+      "bytes": 5051,
+      "sha256": "b12aeb3fcf0a3e48e3ab82c3a9230ad84df539d7364ffa58221a0a21a15dfeae"
+    },
+    {
+      "path": "og/well-structured-queries.jpg",
+      "bytes": 105609,
+      "sha256": "cf456d6a9985e94d1847ebe86983557fc9068ffcdffa9ff384e4d2236fe34fab"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 88,
+      "sha256": "4e0012b32f49421266ee4c9f5c975aee53518556057ee312ac20ca02e869dbf4"
+    },
+    {
+      "path": "site.webmanifest",
+      "bytes": 579,
+      "sha256": "44b1e46a37c697f368e3541677952b184b291592eabb3ae40f0de1dfefd0b8e0"
+    },
+    {
+      "path": "wsq-defaults.js",
+      "bytes": 862,
+      "sha256": "c3acf2e398619cc288d39c1ccc4d284ed2f8488dd340a703e0b789e04f99baed"
+    },
+    {
+      "path": "wsq-overrides.css",
+      "bytes": 3826,
+      "sha256": "a403ea6c00e919cb0a2a58990a451a913d7075d4dacdc34788860e2271c716a7"
+    }
+  ],
+  "localEdits": {
+    "index.html": [
+      "所有 /assets/* 改为 ./assets/*（子目录与 file:// 可用）",
+      "新增 wsq-defaults.js（首次进入：简体中文 + 深色；语言/主题只由读者选择决定）",
+      "新增 wsq-overrides.css 引用",
+      "新增「← 返回博客」链接（../../index.html#/tools）"
+    ],
+    "wsq-overrides.css": [
+      "深色主题黑灰层级对齐 apps/byte-sized-algorithms（页面 #0b0c0e、面板 #0f1012、次级 #141518、抬升 #1a1b1f、边框 #24262b），只中和中性表面令牌",
+      "顶栏改成三段式：品牌靠左 / 搜索水平居中 / 其余按钮靠右；原来的中间类别按钮（学习、练习…）不再展示",
+      "顶栏吸顶悬浮（position: sticky）且只在悬停时加投影；默认不覆盖后方内容",
+      "站名固定为中文「图解SQL数据库」（不随界面语言变化）",
+      "只保留中文与英语：已删除其它 19 种语言的文案分包（ar/de/el/es/fr/he/hi/id/it/ja/ko/nl/pl/pt/ru/tr/uk/vi/zh-Hant），语言菜单只显示 中文 / English，残留语言值会收敛到中文"
+    ],
+    "wsq-defaults.js": [
+      "新增：首次访问默认简体中文 + 深色；旧语言值收敛到中文"
+    ],
+    "assets/index-CfNQlW8N.js": [
+      "router: /<lesson>/<step> -> #/<lesson>/<step>（3 处）。上游正则要求 pathname 从根开始，子目录必失配；file:// 下 pushState 绝对路径会抛错",
+      "__vitePreload 的 assetsURL 由 `/`+e 改成 ./e.replace(/^assets\\//,'')：上游按 base=\"/\" 编译，预加载会打到站点根 /assets/ 造成 404"
+    ],
+    "site.webmanifest": [
+      "start_url / scope / icons 改为相对路径"
+    ]
+  }
+}

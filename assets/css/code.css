@@ -1,0 +1,147 @@
+/* 在文章样式之后载入。代码、语言与复制按钮同一行起排。 */
+@media screen {
+  .post-body .code-block.riso-code {
+    --plate: #1D2336;
+    --hairline: #ffffff24;
+    --code-ui: #C1CAE3;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    margin: 1.15em 0;
+    border: 1px solid var(--code-border, #1E2235);
+    border-radius: 0;
+    background: var(--plate);
+    max-width: 100%;
+    color-scheme: dark;
+    overflow: hidden;
+    box-shadow: none;
+  }
+  html[data-theme="dark"] .post-body .code-block.riso-code {
+    --plate: #0B1020;
+    --code-border: rgba(232,226,213,.38);
+    --hairline: #ffffff29;
+  }
+  .post-body .riso-code .code-toolbar {
+    /* 语言和按钮共用第一行右端的同一个位置，按钮始终可点。 */
+    grid-area: 1 / 2;
+    display: grid;
+    margin: 2px 5px 0 0;
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+    background: none;
+    border: 0;
+  }
+  .post-body .riso-code .code-toolbar::before { content: none; }
+  .post-body .riso-code .code-lang,
+  .post-body .riso-code .copy-btn {
+    grid-area: 1 / 1;
+    position: static;
+    border-radius: 0;
+    min-width: 52px;
+    height: 44px;
+    margin: 0;
+    padding: 0 2px;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .post-body .riso-code .code-lang {
+    display: block;
+    background: none;
+    border: 0;
+    pointer-events: none;
+    user-select: none;
+    color: var(--code-ui);
+    font: 600 12px/44px Consolas, 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: .065em;
+    max-width: 11em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .post-body .riso-code .copy-btn {
+    z-index: 1;
+    background: var(--plate);
+    border: 0;
+    opacity: 0;
+    color: #fff;
+    font: 500 12px/1.4 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    cursor: pointer;
+    transition: none;
+  }
+  .post-body .riso-code .copy-btn:is(:hover, :focus-visible) { background: var(--plate); color: #fff; }
+  .post-body .riso-code .copy-btn:focus-visible { opacity: 1; }
+  @media (hover: hover) {
+    .post-body .riso-code .copy-btn:hover { opacity: 1; }
+  }
+  @media (hover: none) {
+    .post-body .riso-code .copy-btn:is(:active, .done, .failed) { opacity: 1; }
+  }
+  .post-body .riso-code .copy-btn.done { color: #87E9BC; }
+  .post-body .riso-code .copy-btn.failed { color: #FF98AC; }
+  .post-body .riso-code .copy-btn:focus-visible,
+  .post-body .riso-code pre:focus-visible { outline: 2px solid #8EA8FF; outline-offset: -3px; }
+  .post-body .riso-code pre {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: flex-start;
+    overflow-x: auto;
+    margin: 0;
+    background: var(--plate) !important;
+    color: #BBBEBF;
+    padding: 12px 6px 12px 0;
+    font: 400 15px/1.65 Consolas,'Cascadia Mono','DM Mono','Noto Sans Mono',monospace;
+    font-variant-ligatures: none;
+    white-space: pre;
+    min-width: 0;
+    max-width: 100%;
+    border: 0;
+    border-radius: 0;
+    tab-size: 4;
+    scrollbar-width: thin;
+    scrollbar-color: #637091 transparent;
+  }
+  .post-body .riso-code pre code {
+    display: block;
+    flex: none;
+    font: inherit;
+    color: inherit;
+    padding: 0 0 0 16px;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    overflow-wrap: normal;
+    background: none !important;
+    white-space: inherit;
+    word-break: normal;
+    overflow: visible;
+    tab-size: inherit;
+  }
+  .post-body .riso-code .code-gutter {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    flex: none;
+    text-align: right;
+    min-width: 41px;
+    padding: 0 12px;
+    border-right: 1px solid var(--hairline);
+    font: inherit;
+    color: #96A1BD;
+    background: var(--plate);
+    user-select: none;
+  }
+  .post-body .riso-code[data-size="short"] .code-gutter,
+  .post-body .riso-code[data-size="single"] .code-gutter { display:none; }
+  @media(max-width:600px) {
+    .post-body .riso-code pre { font-size: 14px; }
+    .post-body .riso-code .code-toolbar { margin-right: 2px; }
+    .post-body .riso-code .code-lang { font-size: 11px; }
+    .post-body .riso-code .code-gutter { min-width: 32px; padding: 0 7px; }
+    .post-body .riso-code pre code { padding-left: 11px; }
+  }
+}
+@media print {
+  .post-body .riso-code .code-toolbar { display: none; }
+  .post-body .riso-code pre code span { color: #111 !important; }
+}

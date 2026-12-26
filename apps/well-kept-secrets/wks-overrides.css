@@ -1,0 +1,149 @@
+/* ============================================================================
+   Well-Kept Secrets — 站内整合覆盖
+   ----------------------------------------------------------------------------
+   1) 字体与另外三个工具统一：UI 文本用 Inter Variable（中文字符回落到系统
+      黑体），结论与 protocol-explorer 的 pe-overrides.css 一致——都从
+      apps/byte-sized-algorithms/assets/ 里借同一份 Inter 可变字体，站点里
+      只保存一份字体文件。
+      上游整体用 JetBrains Mono（等宽）排一切文字，放进博客工具集后和另外
+      三个（Inter 正文 + 等宽代码）明显不是一套字形，这里只换 --font。
+   2) 深色主题（上游的 Midnight）黑灰层级对齐算法实验室
+      （apps/byte-sized-algorithms）：页面 #0b0c0e、面板 #0f1012、次级 #141518、
+      抬升 #1a1b1f、边框 #24262b。上游 Midnight 是整片深蓝，这里只把
+      「纸 / 卡 / 线 / 中性」这一族令牌中和成黑灰，绿色、紫色、锈红等强调色
+      和图示颜色原样保留。浅色（Paper）主题一行不动。
+   3) 顶栏只留「学习」：挑战 / 沙盒 / 案例档案 在博客工具里没必要露出，隐藏。
+   4) 顶栏作者署名（.credit）隐藏，规则同 protocol-explorer。
+   升级上游构建产物时复核本文件即可。
+   ========================================================================== */
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../byte-sized-algorithms/assets/inter-latin-BwkfbSeq.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../byte-sized-algorithms/assets/inter-latin-ext-DpK-iCPk.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --font: "Inter Variable", Inter, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC",
+    "Source Han Sans SC", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* 2. 深色：黑灰层级对齐算法实验室 ---------------------------------------- */
+/* 上游 Midnight 是一整套深蓝；这里把「纸 / 卡 / 线 / 中性文字」这一族令牌
+   换成与算法实验室同一条黑灰阶梯，彩色令牌（绿 / 紫 / 锈红 / 橙 …）不动。 */
+:root[data-theme="dark"] {
+  /* 结构层 */
+  --paper: #0b0c0e;
+  --paper-2: #0d0e10;
+  --sheet: #0f1012;
+  --card: #101113;
+  --card-2: #0e0f11;
+  --line-soft: #16181b;
+  --line: #1e2024;
+  --line-strong: #2b2e33;
+
+  /* 中性文字与描边 */
+  --ink: #dde0e5;
+  --ink-2: #bfc3ca;
+  --edge: #b0b4bb;
+  --muted: #80858d;
+  --muted-2: #4a4d53;
+
+  /* 上游调色板里属于「纸/白/灰」的那几档（键名是浅色时的原色） */
+  --c-f3eadd: #0b0c0e;
+  --c-faf3e9: #111214;
+  --c-fbf6ef: #111316;
+  --c-fbf7f1: #121316;
+  --c-ffffff: #191b1f;
+  --c-c5bcb0: #2a2d32;
+  --c-b6ac9f: #313439;
+  --c-b0a698: #33363b;
+  --c-a69d91: #383b40;
+  --c-d6e5f6: #34373c;
+  --c-9a9286: #3c3f45;
+  --c-8f887e: #42454b;
+  --c-8f8478: #43464c;
+  --c-8f877c: #46494f;
+  --c-bdb4a8: #2e3136;
+  --c-5c564e: #979ba3;
+  --c-5d564e: #969aa2;
+  --c-5f584f: #94989f;
+  --c-434e61: #c3c7ce;
+}
+
+/* 3. 顶栏三段式：品牌靠左 / 搜索居中 / 工具靠右 ---------------------------
+   中间的类别按钮（学习 / 挑战 / 沙盒 / 案例档案）整条不再展示。
+   搜索用「绝对定位 + auto 外边距」居中，不用 transform，避免和上游的
+   悬停位移、窄屏收成图标等规则打架。 */
+.topbar {
+  position: relative;
+}
+
+.topbar nav.nav {
+  display: none;
+}
+
+.topbar .lang {
+  margin-inline-start: auto;
+}
+
+.topbar .search {
+  position: absolute;
+  inset-inline: 0;
+  inset-block: 0;
+  margin-inline: auto;
+  margin-block: auto;
+  width: clamp(200px, 26vw, 360px);
+  height: 29px;
+}
+
+/* 4. 顶栏作者署名 ------------------------------------------------------- */
+.topbar .credit {
+  display: none;
+}
+
+/* 5. 站名固定为中文，不随界面语言变化 ------------------------------------
+   图标保持原样，只替换文字。上游把站名拆成文本节点 + <span>Secrets</span>，
+   这里归零字号隐藏文字节点、单独隐藏内层 span，再用 ::after 写入。 */
+.brand__name {
+  font-size: 0;
+}
+
+.brand__name > * {
+  display: none;
+}
+
+.brand__name::after {
+  content: "密码学与网络安全基础";
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+/* 6. 语言只留中文与英语 -------------------------------------------------
+   其它语言的数据文件已从站点里删除，菜单项一并隐藏，避免点出 404。 */
+.lang__menu {
+  --rows: 1 !important;
+}
+
+[data-lang]:not([data-lang="en"]):not([data-lang="zh"]):not([data-lang="zh-Hans"]) {
+  display: none !important;
+}

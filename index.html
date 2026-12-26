@@ -1,235 +1,90 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f5f8fc" media="(prefers-color-scheme: light)">
-<!-- 首屏就落位已保存的主题，避免浅色用户在深色底上闪一下 -->
-<script>
-(function () {
-  try {
-    var t = localStorage.getItem('sec-theme');
-    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-  } catch (e) { /* 无痕模式或 file:// 限制：沿用默认深色 */ }
-})();
-</script>
-<title>Deus · 个人知识博客</title>
-<meta name="description" content="个人网络安全学习与实战笔记库">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0f12'/%3E%3Cpath d='M16 5l9 4v7c0 5.6-3.7 9.8-9 11-5.3-1.2-9-5.4-9-11V9l9-4z' fill='none' stroke='%23e6ebf1' stroke-width='2'/%3E%3Cpath d='M12 16l3 3 5.5-6' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<!-- 资源全部走同源相对路径：GitHub Pages 上可立即生效，不经过 jsDelivr 的 @main 缓存 -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/deus-088/secnotes@main/assets/vendor/hljs-github-dark.min.css" id="hljs-theme-dark">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/deus-088/secnotes@main/assets/vendor/hljs-github-light.min.css" id="hljs-theme-light" disabled>
-<script>window.SEC_ASSET_V = '?v=20261201b';</script>
-<link rel="stylesheet" href="assets/css/style.css?v=20261201b">
-<link rel="stylesheet" href="assets/css/reading.css?v=20261201b">
-<link rel="stylesheet" href="assets/css/sync-notice.css?v=20261201b">
-<link rel="stylesheet" href="assets/css/feedback.css?v=20261201b">
-<link rel="preload" href="assets/js/app.js?v=20261201b" as="script">
-<script>
-/* 只有直接落在文章页时才预取渲染器：首页/归档/标签页不需要这 177KB */
-(function () {
-  if (location.hash.indexOf('#/note/') !== 0) return;
-  var V = window.SEC_ASSET_V || '';
-  ['assets/vendor/marked.min.js', 'assets/vendor/highlight.min.js', 'assets/vendor/hljs-http.min.js', 'assets/js/render.js']
-    .forEach(function (f) {
-      var l = document.createElement('link');
-      l.rel = 'preload';
-      l.as = 'script';
-      l.href = f + V;
-      document.head.appendChild(l);
-    });
-})();
-</script>
-<link rel="stylesheet" href="assets/css/redesign.css?v=20261201b">
-<style id="toc-drawer-css">.toc-btn{display:none!important}@media (max-width:900px){.toc-btn{display:inline-flex!important}.toc-btn[hidden]{display:none!important}}.toc-drawer{position:fixed;top:0;right:0;bottom:0;z-index:56;width:288px;max-width:86vw;background:var(--bg);border-left:1px solid var(--border);padding:70px 18px 28px;transform:translateX(103%);transition:transform .24s var(--ease);overflow-y:auto}body.toc-open .toc-drawer{transform:none}body.toc-open .backdrop{opacity:1;visibility:visible}.toc-drawer-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px;font-size:13px;font-weight:600;color:var(--text-strong)}.toc-drawer .toc{display:block;position:static;top:auto;max-height:none;overflow:visible;padding-bottom:24px}.toc-drawer ul{border-left:1px solid var(--border)}</style></head>
-<body class="deus-site">
-<a class="skip-link" href="#app">跳到正文</a>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" id="themeColor" content="#F6EFE2">
+  <title>Deus's Blog</title>
+  <meta name="description" content="Deus's Blog — 网络安全独立志 · 非官方 · 非标准答案。记录 Web 安全、SQL 注入、XSS、文件上传、靶场复盘与交互实验的 Riso 双色印刷志。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231D4ED8'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-weight='700' font-size='36' text-anchor='middle' fill='%23FFFFFF'%3ED.%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" type="application/rss+xml" href="rss.xml" title="Deus's Blog RSS">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>try { var t = localStorage.getItem('riso-theme'); document.documentElement.setAttribute('data-theme', (t === 'dark' ? 'dark' : 'light')); } catch(e) { document.documentElement.setAttribute('data-theme', 'light'); }</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <!-- 样式顺序不能反：code.css 的 .post-body .code-block.riso-code 规则覆盖 riso.css 默认代码框 -->
+  <link rel="stylesheet" href="assets/css/riso.css?v=riso-20261227000624">
+  <link rel="stylesheet" href="assets/css/code.css?v=riso-20261227000624">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#app">跳到正文</a>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+  <div id="noticeBar"></div>
 
-<div class="progress-bar" id="progressBar"></div>
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <nav class="topnav" id="topnav" aria-label="主导航">
-      <span class="nav-highlight" aria-hidden="true"></span>
-      <a href="#/" data-nav="home"><svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M6 9v11h5v-6h3v6h4V9"/></svg>首页</a>
-      <a href="#/notes" data-nav="notes"><svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 4v16m3-11h4m-4 4h4"/></svg>笔记库</a>
-      <a href="#/changelog" data-nav="changelog"><svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>更新日志</a>
-      <a href="#/tools" data-nav="tools" id="navTools"><svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m-13 6h18m-11 0v2h4v-2"/></svg>工具</a>
-      <a href="#/archive" data-nav="archive"><svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4H4zM6 9v10h12V9m-8 4h4"/></svg>归档</a>
-      <a href="#/tags" data-nav="tags"><svg class="nav-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8" cy="8" r="1"/></svg>标签</a>
-    </nav>
-
-    <a href="#/" class="mobile-brand" aria-label="Deus's Blog 首页">Deus's Blog</a>
-
-    <div class="topbar-actions">
-      <div class="npager" id="navPager" hidden>
-        <button type="button" class="np-btn" id="npPrev" aria-label="上一页" title="上一页">&lsaquo;</button>
-        <button type="button" class="np-btn" id="npNext" aria-label="下一页" title="下一页">&rsaquo;</button>
+  <header id="siteHeader">
+    <div class="issue-bar">
+      <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <span class="issue-left mono"><span id="volLabel">VOL. 2026 / DEC</span><span class="issue-extra"> &nbsp;/&nbsp; PRINTED IN THE BROWSER</span></span>
+        <span class="issue-right mono"><span class="riso-note">RISO TWO-COLOR ·</span> <a href="rss.xml" target="_blank" rel="noopener">RSS 订阅</a> · <a href="https://github.com/deus-088/secnotes/issues" target="_blank" rel="noopener">反馈 ↗</a></span>
       </div>
-      <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开导航菜单" aria-controls="sidebar" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-          <rect x="3.5" y="4.5" width="17" height="15" rx="3"/>
-          <path class="panel-divider" d="M10 5v14"/><path class="panel-detail" d="M6.5 9v6"/>
-        </svg>
-      </button>
-      <button class="icon-btn toc-btn" id="tocBtn" aria-label="目录" title="目录" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M3 6h.01M3 12h.01M3 18h.01" stroke-width="3"/></svg></button>
-      <button class="icon-btn" id="searchToggle" aria-label="搜索笔记" aria-haspopup="dialog" aria-controls="noteSearch">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      </button>
-      <button class="icon-btn" id="themeToggle" aria-label="切换主题">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
-          <g class="theme-sun"><circle cx="12" cy="12" r="4"/><path class="sun-rays" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></g>
-          <g class="theme-moon"><path d="M20.5 13A8 8 0 1 1 11 3.5 7 7 0 0 0 20.5 13Z"/><path d="M18 3v4m-2-2h4"/></g>
-        </svg>
-      </button>
     </div>
-  </div>
-</header>
-<div class="site-notice" id="siteNotice" role="status" hidden><span class="sn-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h13a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span class="sn-t"><b>维护通知：</b>站点持续更新中... 每周日是固定更新时间可以来看看~</span><button class="sn-x" type="button" aria-label="关闭通知">&times;</button></div>
-
-<section class="site-intro" id="homeHero" aria-label="站点介绍">
-  <div class="intro-art" aria-hidden="true"></div>
-  <div class="intro-content">
-    <p id="hhTitle" class="intro-title" role="heading" aria-level="1">Deus's Blog</p>
-    <p class="intro-welcome">欢迎来到Deus的小窝</p>
-  </div>
-</section>
-
-<div class="layout">
-  <aside class="sidebar" id="sidebar" aria-label="本站导航">
-<ul class="side-list mobile-feedback" style="margin:0 0 12px">
-<li><a href="javascript:void(0)" id="mobileFeedback" data-nav="feedback" style="font-weight:600">反馈</a></li>
-</ul>
-    <button type="button" id="navClose" class="icon-btn sidebar-close" aria-label="关闭导航">×</button>
-    <div class="side-block" id="sideSearch">
-      <div class="search-box">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input type="search" id="searchInput" aria-label="检索笔记库" placeholder="搜索笔记库" autocomplete="off">
-        <button class="clear-btn" id="searchClear" hidden aria-label="清空">×</button>
-      </div>
-      <div class="search-hint" id="searchHint" hidden></div>
-    </div>
-
-    <div class="side-block" id="sideTree">
-      <h4>本站总目录</h4>
-      <!-- 三级树：分类 → 二级菜单 → 笔记。二级菜单来自笔记的 subcategory 字段，
-           由作者在管理端自行填写，构建脚本不做自动归类。
-           只有这块滚动，下方「笔记库」固定不动；滚动条由 app.js 在滚动时淡入。 -->
-      <div class="tree-scroll-wrap">
-        <div class="tree-scroll" id="treeScroll">
-          <ul class="side-tree" id="categoryList"></ul>
+    <div class="wrap">
+      <div class="mast-top">
+        <a class="brand" href="#/">
+          <span class="stamp">D.</span>
+          <span class="brand-text">
+            <span class="brand-name" style="display:block">Deus's Blog</span>
+            <span class="brand-sub" style="display:block">笔记与知识库</span>
+          </span>
+        </a>
+        <div class="mast-meta">
+         <button type="button" id="menuBtn" aria-label="打开导航菜单" aria-expanded="false">☰</button>
         </div>
-        <span class="tree-scrollbar" id="treeScrollbar" aria-hidden="true"></span>
+      </div>
+      <div class="nav-row">
+        <nav class="main-nav" id="mainNav" aria-label="主导航">
+          <a href="#/" data-nav="home" class="active">首页</a>
+          <a href="#/notes" data-nav="notes">文章</a>
+          <a href="#/categories" data-nav="categories">专题</a>
+          <a href="#/tools" data-nav="tools">项目</a>
+          <a href="#/changelog" data-nav="changelog">时间线</a>
+          <a href="#/about" data-nav="about">关于</a>
+        </nav>
+        <div class="head-tools">
+          <button type="button" class="head-search js-open-search" aria-label="搜索笔记">
+            <span>搜索笔记</span>
+          </button>
+          <button type="button" id="themeToggle" aria-label="切换深浅色主题">
+            <span class="theme-label">深墨</span>
+          </button>
+        </div>
       </div>
     </div>
+  </header>
 
-
-    <div class="side-block side-stats" id="sideStats">
-      <h4>笔记库</h4>
-      <div class="stat-grid">
-        <div><b id="statNotes">0</b><span>篇笔记</span></div>
-        <div><b id="statCats">0</b><span>个分类</span></div>
-        <div><b id="statTags">0</b><span>个标签</span></div>
-        <div><b id="statWords">0</b><span>总字数</span></div>
-      </div>
-      <p class="built-at" id="builtAt"></p>
-    </div>
-  </aside>
-
-  <main class="main" id="app" tabindex="-1"></main>
-</div>
-
-<footer class="footer site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a href="#/" class="footer-name">Deus's Blog</a>
-      <p id="footerQuote"></p>
-      <nav aria-label="页脚链接">
-        <button type="button" data-open-feedback>反馈</button>
-        <a href="https://github.com/deus-088" rel="noopener noreferrer" target="_blank">GitHub</a>
-      </nav>
-    </div>
-    <div class="footer-status">
-      <button type="button" class="footer-cat" id="catToggle" aria-expanded="false" aria-controls="footerCat" aria-label="呼唤小猫">⌁</button>
-      <div id="footerCat" class="cat-popup" hidden>
-        <span class="cat-face" aria-hidden="true"></span><span>喵，读累了就歇一会儿吧。</span>
-      </div>
-      <p id="siteUptime" hidden></p>
-    </div>
-    <small id="footerText"></small>
+  <div class="page-shell" id="pageShell">
+    <div id="marqueeSlot"></div>
+    <main id="app" tabindex="-1"><p style="padding:48px 20px;text-align:center">正在装载本期笔记…</p></main>
   </div>
-</footer>
 
-<div class="backdrop" id="backdrop"></div>
-
-<div class="site-companion">
-  <p id="companionMessage" role="status" hidden></p>
-  <button type="button" id="companionToggle" class="companion-button" aria-label="和桌面伙伴打招呼">
-    <span class="companion-screen" aria-hidden="true"><i></i><i></i></span>
-    <span class="companion-leg" aria-hidden="true"></span>
-  </button>
-</div>
-<button class="to-top" id="toTop" type="button" hidden aria-label="返回顶部">
-  <span class="back-top-label" aria-hidden="true">回到顶部</span>
-  <svg class="back-top-rocket" viewBox="0 0 32 44" width="30" height="42" fill="none" aria-hidden="true"><g class="rocket-flame"><path d="M12 31q0 7 4 10 4-3 4-10"/><path d="M16 32v4"/></g><g class="rocket-body"><path class="rocket-fins" d="m10 20-5 6v7l7-4m10-9 5 6v7l-7-4"/><path d="M10 29C7 16 11 7 16 3c5 4 9 13 6 26Z"/><path d="M11 29h10l-1 3h-8Z"/><circle cx="16" cy="16" r="3"/></g></svg>
-</button>
-
-<dialog id="noteSearch" class="note-search" aria-labelledby="noteSearchTitle">
-  <form id="noteSearchForm" role="search">
-    <div class="note-search-heading">
-      <h2 id="noteSearchTitle">搜索笔记</h2>
-      <button class="icon-btn" id="noteSearchClose" type="button" aria-label="关闭搜索">×</button>
+  <footer id="siteFooter" class="colophon">
+    <div class="wrap colophon-inner">
+      <div class="colophon-brand">Deus’s Blog</div>
+      <div class="colophon-meta mono">©2026 By Deus<br><a href="rss.xml">RSS</a> · <a href="#/changelog">更新日志</a></div>
     </div>
-    <div class="note-search-field">
-      <input id="noteSearchInput" type="search" aria-label="关键词" placeholder="标题、标签或正文" autocomplete="off" required>
-      <button class="surface-button" type="submit">搜索</button>
-    </div>
-  </form>
-</dialog>
+  </footer>
 
-<dialog id="profilePanel" class="profile-panel" aria-labelledby="profileName">
-  <button type="button" class="icon-btn profile-close" id="profileClose" aria-label="关闭个人信息">×</button>
-  <img class="profile-avatar" src="assets/brand-avatar.png" alt="Deus 的头像" width="76" height="76">
-  <h2 id="profileName">Deus</h2>
-  <a class="profile-github" href="https://github.com/deus-088" target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.08c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.4-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.61 0c2.13-1.45 3.07-1.15 3.07-1.15.62 1.55.23 2.7.12 2.98.72.8 1.15 1.8 1.15 3.02 0 4.33-2.63 5.29-5.14 5.57.4.35.76 1.03.76 2.08v3.07c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
-    <span>GitHub <small>@deus-088 ↗</small></span>
-  </a>
-  <button type="button" class="surface-button profile-feedback" data-open-feedback>反馈与联系</button>
-  <button type="button" class="surface-button profile-directory" id="profileDirectory">浏览笔记目录</button>
-</dialog>
+  <div id="searchModal" class="search-modal" hidden></div>
+  <div id="lightbox" class="lightbox" hidden></div>
 
-<dialog id="imageViewer" class="image-viewer" aria-label="查看大图">
-  <button type="button" class="icon-btn viewer-close" aria-label="关闭大图">×</button>
-  <figure><img alt=""><figcaption></figcaption></figure>
-</dialog>
-
-<!-- data/notes.js 改成按需加载：file:// 与中间代理的强缓存会用旧产物，
-     用 ?t=时间戳 强制每次都重新拉；第一次加载完成后才启动 app.js。 -->
-<script>
-(function boot(){
-  var V = '?v=20261201b';
-  var SOURCES = ['data/notes.js', 'assets/js/app.js'];
-  var i = 0;
-  function next(){
-    if (i >= SOURCES.length) return;
-    var src = SOURCES[i++];
-    var s = document.createElement('script');
-    // 仅给 data/notes.js 加时间戳：app.js 改动频率低，用版本号缓存
-    s.src = src + (/notes\.js$/.test(src) ? '?t=' + Date.now() : V);
-    s.onload = s.onerror = next;
-    document.head.appendChild(s);
-  }
-  next();
-})();
-</script>
-
-<script src="assets/js/feedback.js?v=20261201b"></script>
-<script src="assets/js/sync-notice.js?v=20261201b"></script>
-<script>(function(){var b=document.getElementById("siteNotice");if(!b)return;var x=b.querySelector(".sn-x");if(x)x.addEventListener("click",function(){sessionStorage.setItem("secnot_notice_closed","1");b.remove();});})();</script>
-<div class="toc-drawer" id="tocDrawer" aria-hidden="true"><div class="drawer-grip" aria-hidden="true"></div><div class="toc-drawer-head"><span>本篇目录</span><button type="button" class="icon-btn" id="tocClose" aria-label="关闭目录">&times;</button></div><nav class="toc" id="tocMobile"></nav></div>
-<script src="assets/js/redesign.js?v=20261201b"></script>
+  <script src="data/notes.js"></script>
+  <script src="data/notice.js"></script>
+  <script src="assets/vendor/marked.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/vendor/hljs-http.min.js"></script>
+  <script src="assets/js/code-cache.js?v=riso-20261227000624"></script>
+  <script src="assets/js/render.js?v=riso-20261227000624"></script>
+  <script src="assets/js/riso-app.js?v=riso-20261227000624"></script>
 </body>
 </html>

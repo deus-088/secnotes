@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://well-kept-secrets.vercel.app/sitemap.xml

@@ -32,8 +32,17 @@
      高亮用规范名，代码块右上角的角标仍显示作者写的原文。 */
   var LANG_ALIAS = {
     kali: 'bash', shell: 'bash', sh: 'bash', zsh: 'bash', console: 'bash', term: 'bash',
+    'sql-fragment': 'sql', 'mysql-fragment': 'sql', sqli: 'sql',
     mysql: 'sql', pgsql: 'sql', postgres: 'sql', sqlite: 'sql', mssql: 'sql',
-    js: 'javascript', ts: 'typescript', py: 'python', yml: 'yaml', md: 'markdown'
+    js: 'javascript', ts: 'typescript', py: 'python', yml: 'yaml', md: 'markdown',
+    linux: 'bash', nmap: 'bash', shell_session: 'bash', htaccess: 'apache'
+  };
+
+  /* 历史改名的双链别名（小写原标题 -> 现 slug）。
+     主站、后台编辑器、单文件导出与 build.py 的链接图谱共用同一口径。 */
+  var WIKI_ALIAS = {
+    'sql注入原理与危害': 'sql注入原理',
+    '情报收集入门（一）': '立项常见情报收集工具kali'
   };
 
   /* ------------------------------------------------------------
@@ -49,6 +58,21 @@
 
   function enrichFlatSql(code) {
     if (!code || !/language-sql/i.test(code.className || '')) return;
+    if (code.dataset.painted === 'yes') return;
+    // 编辑中的片段尚无缓存。把临时上下文限制在高亮输入，绝不写进复制原文。
+    var raw = code.textContent;
+    var first = raw.split('\n', 1)[0];
+    if (code.dataset.fragment === 'yes' ||
+        (/^\s*(?:-?\d+)?'\)*\s*(?:as|and|or|order|union|group|having|limit|select|where|from)\b/i.test(first) &&
+         (first.match(/'/g) || []).length % 2 === 1)) {
+      var end = raw.indexOf("'");
+      if (end >= 0 && global.hljs && hljs.getLanguage('sql')) {
+        var after = hljs.highlight(raw.slice(end + 1), { language: 'sql', ignoreIllegals: true });
+        code.innerHTML = '<span class="hljs-string">' + esc(raw.slice(0, end + 1)) + '</span>' + after.value;
+        code.dataset.highlighted = 'yes';
+        return;
+      }
+    }
     if (code.querySelectorAll('span[class^="hljs-"]').length > 1) return;
 
     var text = code.textContent;
@@ -96,17 +120,61 @@
      双向链接：[[笔记标题]] / [[笔记标题|显示文字]]
      ------------------------------------------------------------ */
   var WIKILINK_RE = /\[\[([^\[\]|]+?)(?:\|([^\[\]]+?))?\]\]/g;
-  // 用于在展开前把「围栏代码块」与「行内代码」切出来，避免代码里的 [[..]] 被误展开
-  var CODE_SPLIT_RE = /(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)/g;
+
+  // 按 CommonMark 行首规则切分围栏代码块与行内代码，避免代码里的 [[..]]、HTML 或 ~~ 被误处理。
+  // 所有分段拼回必须严格等于原文（含围栏边缘换行）。
+  function splitCodeSegments(md) {
+    var lines = String(md == null ? '' : md).replace(/\r\n?/g, '\n').split('\n');
+    var segs = [], buf = [], fence = null;
+    function flush(isCode) {
+      if (buf.length) { segs.push({ code: isCode, text: buf.join('') }); buf = []; }
+    }
+    lines.forEach(function (line, index) {
+      var m = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+      var part = line + (index + 1 < lines.length ? '\n' : '');
+      if (!fence) {
+        if (m && !(m[1].charAt(0) === '`' && m[2].indexOf('`') !== -1)) {
+          flush(false);
+          fence = { ch: m[1].charAt(0), len: m[1].length };
+        }
+        buf.push(part);
+      } else {
+        buf.push(part);
+        if (m && m[1].charAt(0) === fence.ch && m[1].length >= fence.len && /^\s*$/.test(m[2])) {
+          flush(true);
+          fence = null;
+        }
+      }
+    });
+    flush(!!fence);
+
+    var out = [];
+    segs.forEach(function (seg) {
+      if (seg.code) { out.push(seg); return; }
+      seg.text.split(/(`+[^`\n]*`+)/g).forEach(function (piece, i) {
+        if (!piece) return;
+        out.push({ code: i % 2 === 1, text: piece });
+      });
+    });
+    return out;
+  }
 
   var titleMap = null;   // 小写标题 / slug -> slug
 
   function setNoteIndex(list) {
-    titleMap = {};
+    titleMap = Object.create(null);
     (list || []).forEach(function (n) {
       if (!n) return;
       if (n.title) titleMap[String(n.title).trim().toLowerCase()] = n.slug;
       if (n.slug) titleMap[String(n.slug).trim().toLowerCase()] = n.slug;
+    });
+    // 别名只在目标 slug 真实存在于当前笔记索引时才生效
+    var slugs = Object.create(null);
+    Object.keys(titleMap).forEach(function (k) { slugs[titleMap[k]] = true; });
+    Object.keys(WIKI_ALIAS).forEach(function (k) {
+      if (!Object.prototype.hasOwnProperty.call(titleMap, k) && slugs[WIKI_ALIAS[k]]) {
+        titleMap[k] = WIKI_ALIAS[k];
+      }
     });
   }
 
@@ -114,15 +182,22 @@
 
   function resolveLink(target) {
     if (!titleMap) return null;
-    return titleMap[String(target == null ? '' : target).trim().toLowerCase()] || null;
+    var k = String(target == null ? '' : target).trim().toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(titleMap, k)) return titleMap[k];
+    if (Object.prototype.hasOwnProperty.call(WIKI_ALIAS, k)) {
+      var dest = WIKI_ALIAS[k];
+      return Object.prototype.hasOwnProperty.call(titleMap, dest) ? titleMap[dest] : null;
+    }
+    return null;
   }
 
   /* 列出正文里的全部双向链接（含未解析的），供编辑器侧栏与测试使用 */
   function findWikiLinks(markdown) {
     var out = [];
     var src = String(markdown == null ? '' : markdown);
-    src.split(CODE_SPLIT_RE).forEach(function (chunk, i) {
-      if (i % 2 === 1) return;             // 奇数段是代码，跳过
+    splitCodeSegments(src).forEach(function (seg) {
+      if (seg.code) return;
+      var chunk = seg.text;
       var re = new RegExp(WIKILINK_RE.source, 'g');
       var m;
       while ((m = re.exec(chunk)) !== null) {
@@ -148,10 +223,10 @@
       : function (slug) { return '#/note/' + encodeURIComponent(slug); };
     var missingHref = (o.wikiMissingHref != null) ? o.wikiMissingHref : '#/';
 
-    return String(markdown == null ? '' : markdown)
-      .split(CODE_SPLIT_RE)
-      .map(function (chunk, i) {
-        if (i % 2 === 1) return chunk;     // 代码块原样保留
+    return splitCodeSegments(markdown)
+      .map(function (seg) {
+        var chunk = seg.text;
+        if (seg.code) return chunk;
         return chunk.replace(WIKILINK_RE, function (whole, target, label) {
           var text = String(label || target).trim();
           var slug = resolveLink(target);
@@ -173,22 +248,79 @@
      这里在解析前把缺失的空格补上。只认行首（≤3 空格缩进），
      并跟踪围栏代码块，避免改坏代码里的 # 注释。
      ------------------------------------------------------------ */
-  var FENCE_LINE_RE = /^\s{0,3}(`{3,}|~{3,})/;
   var ATX_MISSING_SPACE_RE = /^( {0,3})(#{1,6})(?=[^#\s])/;
 
-  function normalizeHeadings(markdown) {
-    var fence = null;
-    return String(markdown == null ? '' : markdown).split('\n').map(function (line) {
-      var m = line.match(FENCE_LINE_RE);
-      if (m) {
-        var mark = m[1].charAt(0);
-        if (!fence) fence = mark;
-        else if (fence === mark) fence = null;
-        return line;
+  /* 作者常把代码围栏紧贴句子（如 `响应为```html` 或闭合后紧跟 ` ```正常访问 `），
+     按 CommonMark 会被当成跨段落行内代码吞掉大段正文。这里只整理非代码正文行的围栏位置，
+     让围栏起始行与闭合行各自独立成行，不改写围栏内部任何代码。 */
+  function normalizeFences(markdown, slug) {
+    var source = String(markdown == null ? '' : markdown).replace(/\r\n?/g, '\n');
+    // 两处已确认的历史笔误只在对应文章、围栏仍不成对时修复。
+    // 其他文章中的标题状注释和用长围栏包裹的 Markdown 示例必须原样保留。
+    var unpaired = (source.match(/^ {0,3}```(?!`)/gm) || []).length % 2;
+    if (unpaired && slug === 'sql注入实战') {
+      source = source.replace(/^```sql[ \t]*\n(?=```bash[ \t]*$)/m, '');
+    }
+    var lines = source.split('\n');
+    var out = [], fence = null;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (!fence) {
+        var mHead = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+        if (mHead && !(mHead[1].charAt(0) === '`' && mHead[2].indexOf('`') !== -1)) {
+          fence = { ch: mHead[1].charAt(0), len: mHead[1].length };
+          out.push(line.replace(ATX_MISSING_SPACE_RE, '$1$2 '));
+          continue;
+        }
+        // 句中开启围栏：正文文字 + ```lang 到行尾（且以常见语言标识结尾）
+        var m = line.match(/^(.*\S)\s*(`{3,})([A-Za-z0-9+#_.\-]+)\s*$/);
+        if (m && m[1].indexOf('`') < 0) {
+          out.push(m[1]);
+          fence = { ch: m[2].charAt(0), len: m[2].length };
+          out.push(m[2] + m[3]);
+          continue;
+        }
+        out.push(line.replace(ATX_MISSING_SPACE_RE, '$1$2 '));
+      } else {
+        if (unpaired && slug === 'sql注入四盲注' && fence.ch === '`' && fence.len === 3 &&
+            /^###\s+1\.4\s+小结\s*$/.test(line)) {
+          out.push('```');
+          fence = null;
+          out.push(line.replace(ATX_MISSING_SPACE_RE, '$1$2 '));
+          continue;
+        }
+        // 闭合围栏后紧跟非空白文字才拆行（纯空白尾缀属于合法闭合围栏，绝不拆）
+        var mc = line.match(/^ {0,3}(`{3,}|~{3,})([^\s`~].*)$/);
+        if (mc && mc[1].charAt(0) === fence.ch && mc[1].length >= fence.len) {
+          out.push(mc[1]);
+          out.push(mc[2]);
+          fence = null;
+        } else {
+          var mClose = line.match(/^ {0,3}(`{3,}|~{3,})\s*$/);
+          if (mClose && mClose[1].charAt(0) === fence.ch && mClose[1].length >= fence.len) fence = null;
+          out.push(line);
+        }
       }
-      if (fence) return line;                        // 围栏代码块内一律不动
-      return line.replace(ATX_MISSING_SPACE_RE, '$1$2 ');
-    }).join('\n');
+    }
+    return out.join('\n');
+  }
+
+  function normalizeHeadings(markdown, slug) {
+    return normalizeFences(markdown, slug);
+  }
+
+  /* 安全 payload 原样显示：代码块与行内代码不动；正文 HTML 标签（除 <br> 外）一律转义为字面文本；~~ 防删除线。 */
+  function protectPayloadLiterals(markdown) {
+    return splitCodeSegments(markdown).map(function (seg) {
+      if (seg.code) return seg.text;
+      var txt = seg.text;
+      txt = txt.replace(/<\/?([a-zA-Z][a-zA-Z0-9:-]*)(?:\s[^<>]*)?>/g, function (whole, tag) {
+        if (/^(br)$/i.test(tag)) return whole;
+        return whole.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      });
+      txt = txt.replace(/~~/g, '\\~\\~');
+      return txt;
+    }).join('');
   }
 
   /* ------------------------------------------------------------
@@ -259,7 +391,7 @@
      ------------------------------------------------------------ */
   function slugifyHeading(text, used) {
     var base = String(text).trim().toLowerCase()
-      .replace(/[^\w\u4e00-\u9fff\s-]/g, '')
+      .replace(/[^\w\u3400-\u9fff\uf900-\ufaff\u2460-\u2473\s-]/g, '')
       .replace(/\s+/g, '-')
       .replace(/-{2,}/g, '-')
       .replace(/^-|-$/g, '');
@@ -493,11 +625,14 @@
       }
 
       var wrap = document.createElement('div');
-      wrap.className = 'code-block';
+      wrap.className = 'code-block riso-code';
       pre.parentNode.insertBefore(wrap, pre);
       wrap.appendChild(pre);
 
-      if (lang && global.hljs && hljs.getLanguage(lang)) {
+      // 缓存只切分现有的文本节点。缺失或过期时仍保留原有的高亮回退。
+      if (code && /^(?:sql-fragment|mysql-fragment|sqli)$/.test(rawLang)) code.dataset.fragment = 'yes';
+      var painted = code && global.SecCode && global.SecCode.paint(code, rawLang);
+      if (!painted && lang && global.hljs && hljs.getLanguage(lang)) {
         try { hljs.highlightElement(code); } catch (e) { /* 忽略单个块的高亮失败 */ }
         if (code) enrichFlatSql(code);
       }
@@ -515,6 +650,7 @@
         var source = code.textContent;
         // marked adds a closing newline. Keep it for copying but omit its virtual line.
         var lineCount = source.replace(/\n$/, '').split('\n').length;
+        wrap.dataset.size = lineCount === 1 ? 'single' : lineCount < 5 ? 'short' : 'long';
         var gutter = document.createElement('span');
         gutter.className = 'code-gutter';
         gutter.setAttribute('aria-hidden', 'true');
@@ -529,16 +665,20 @@
         btn.className = 'copy-btn';
         btn.textContent = '复制';
         btn.setAttribute('aria-label', '复制代码');
+        btn.setAttribute('aria-live', 'polite');
         btn.addEventListener('click', function () {
           var text = code ? code.textContent : pre.textContent;
           function feedback(message, success) {
             btn.textContent = message;
             btn.classList.toggle('done', success);
+            btn.classList.toggle('failed', !success);
+            btn.setAttribute('aria-label', message);
             if (success) btn.dispatchEvent(new CustomEvent('seccodecopied', { bubbles: true }));
             clearTimeout(btn.copyReset);
             btn.copyReset = setTimeout(function () {
               btn.textContent = '复制';
-              btn.classList.remove('done');
+              btn.classList.remove('done', 'failed');
+              btn.setAttribute('aria-label', '复制代码');
             }, 1600);
           }
           copyText(text, function () { feedback('已复制', true); },
@@ -572,6 +712,23 @@
   }
 
   /* 是否具备可用的 Markdown 解析器 */
+  var _markedInst = null;
+  function getMarked() {
+    if (_markedInst) return _markedInst;
+    var g = global.marked;
+    if (!g) return g;
+    try {
+      var inst = (typeof g.Marked === 'function') ? new g.Marked({ gfm: true }) : null;
+      if (inst && typeof inst.use === 'function') {
+        inst.use({ tokenizer: { del: function () { return undefined; } } });
+        _markedInst = { parse: function (md) { return inst.parse(md); } };
+        return _markedInst;
+      }
+    } catch (e) {}
+    _markedInst = { parse: function (md) { return g.parse(md); } };
+    return _markedInst;
+  }
+
   function available() {
     return !!(global.marked && typeof global.marked.parse === 'function');
   }
@@ -587,7 +744,9 @@
       return [];
     }
 
-    var raw = global.marked.parse(expandWikiLinks(normalizeHeadings(markdown), opts));
+    var mdSrc = expandWikiLinks(protectPayloadLiterals(normalizeHeadings(markdown, opts && opts.slug)), opts);
+    var parser = getMarked();
+    var raw = parser.parse(mdSrc);
     root.innerHTML = sanitize(raw);
     return enhance(root, opts);
   }
@@ -602,6 +761,10 @@
     enrichSql: enrichFlatSql,
     slugifyHeading: slugifyHeading,
     normalizeHeadings: normalizeHeadings,
+    splitCodeSegments: splitCodeSegments,
+    protectPayloadLiterals: protectPayloadLiterals,
+    WIKI_ALIAS: WIKI_ALIAS,
+    LANG_ALIAS: LANG_ALIAS,
     esc: esc,
     renderMindmap: renderMindmap,
     /* 双向链接 */

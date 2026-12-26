@@ -3,9 +3,9 @@
   "assets": [
     {
       "path": "index.html",
-      "bytes": 6301,
+      "bytes": 9596,
       "sha256": "a90d93d8f1c584908cd270b4985642f0b3e6585a32d75da567d99032c91315a7",
-      "localSha256": "4a0d9b72ebe55f7413f1aef298a29fb0285c51068e80cb97a6b4c849604e892d"
+      "localSha256": "db34ccf3b9b4128a35ecd27ab6146f8da71f92a7591792fd40697dfb28467604"
     },
     {
       "path": "404.html",
@@ -27,9 +27,9 @@
     },
     {
       "path": "site.webmanifest",
-      "bytes": 563,
+      "bytes": 578,
       "sha256": "112c76b55bbce49c756d6812280c72bf0139aaeb0573bf77894b35238c475dca",
-      "localSha256": "112c76b55bbce49c756d6812280c72bf0139aaeb0573bf77894b35238c475dca"
+      "localSha256": "f200b3aded9e6d2761a4cc01bb90b88577dcac4be150a6c81a26f3014bb224e6"
     },
     {
       "path": "favicon.ico",
@@ -81,15 +81,9 @@
     },
     {
       "path": "assets/index-CwjpA-vk.css",
-      "bytes": 75991,
+      "bytes": 75847,
       "sha256": "330dfe72889cf6fc9b048e50bca6a40f2a5858dfcc24fb76f32f67971e88cd3d",
       "localSha256": "6169250773bf23e8dd9b61ed196a582b814130219878e399b3fe8f799cec1aa9"
-    },
-    {
-      "path": "assets/es-CWfXW5jh.js",
-      "bytes": 377384,
-      "sha256": "ec5ae6c6b3b1ca2a8c678caa773621e1f97ee56aed8b2cfea993e85038bb58cc",
-      "localSha256": "ec5ae6c6b3b1ca2a8c678caa773621e1f97ee56aed8b2cfea993e85038bb58cc"
     },
     {
       "path": "assets/shared-CAKwAg2C.js",
@@ -98,124 +92,10 @@
       "localSha256": "13c380637146e9dce77b9c092b62b5f7599e3f334f6fa3a3f6948b6884aca587"
     },
     {
-      "path": "assets/pt-1gauOvPm.js",
-      "bytes": 373481,
-      "sha256": "04686c52509c5d5919426bb65583e4ab997948f7160db387b5127af8406220f9",
-      "localSha256": "04686c52509c5d5919426bb65583e4ab997948f7160db387b5127af8406220f9"
-    },
-    {
-      "path": "assets/fr-C5eMvhxr.js",
-      "bytes": 387621,
-      "sha256": "ce5049a843c842c99b51040c3be1af9a9b452ccfc6943a60b6723836ed15375b",
-      "localSha256": "ce5049a843c842c99b51040c3be1af9a9b452ccfc6943a60b6723836ed15375b"
-    },
-    {
-      "path": "assets/it-C2pCPOTd.js",
-      "bytes": 374579,
-      "sha256": "9ec6634ffcd41bf3a7de005c51ddf717f22add8c32e111b8cd22417e05510d24",
-      "localSha256": "9ec6634ffcd41bf3a7de005c51ddf717f22add8c32e111b8cd22417e05510d24"
-    },
-    {
-      "path": "assets/de-CkTXFfkZ.js",
-      "bytes": 377795,
-      "sha256": "169c1caca0baf845e40f480d0a52427d55bdbbb252c06a3ee1f00c1371f1c49a",
-      "localSha256": "169c1caca0baf845e40f480d0a52427d55bdbbb252c06a3ee1f00c1371f1c49a"
-    },
-    {
-      "path": "assets/nl-iZ_6hecB.js",
-      "bytes": 370415,
-      "sha256": "d9e844671a17d945005bc0e2dd4b89f682b741c3372c82ef55552392d8b51a43",
-      "localSha256": "d9e844671a17d945005bc0e2dd4b89f682b741c3372c82ef55552392d8b51a43"
-    },
-    {
-      "path": "assets/pl-C7_zAHkL.js",
-      "bytes": 368026,
-      "sha256": "a47db7b33f1e93e0bda5f741f1bda6fcb4ebabac90f023143e6f8809e3279969",
-      "localSha256": "a47db7b33f1e93e0bda5f741f1bda6fcb4ebabac90f023143e6f8809e3279969"
-    },
-    {
-      "path": "assets/sq-DbBXtt-d.js",
-      "bytes": 375544,
-      "sha256": "a19ec9a6e1f6d9f27beb9b43e3b3f59114a216e3278092995cc1eba5b371056f",
-      "localSha256": "a19ec9a6e1f6d9f27beb9b43e3b3f59114a216e3278092995cc1eba5b371056f"
-    },
-    {
-      "path": "assets/tr-Bud-ECdT.js",
-      "bytes": 379227,
-      "sha256": "87cf635ff3aa3213c7dee6f4f8291b45d4a7cebcae361670543e807b8fb0d80f",
-      "localSha256": "87cf635ff3aa3213c7dee6f4f8291b45d4a7cebcae361670543e807b8fb0d80f"
-    },
-    {
-      "path": "assets/id-DSv3w2E0.js",
-      "bytes": 365576,
-      "sha256": "f47436fea10511f48aee1035469dab60cb09c6dacbf263a634a007bb5ea0460c",
-      "localSha256": "f47436fea10511f48aee1035469dab60cb09c6dacbf263a634a007bb5ea0460c"
-    },
-    {
-      "path": "assets/vi-BtObyLa_.js",
-      "bytes": 393550,
-      "sha256": "2c1292ff0fd48bb0ad7fac121a250e415bcc74c2a6b28a0d884bcf9d5fe4cfb8",
-      "localSha256": "2c1292ff0fd48bb0ad7fac121a250e415bcc74c2a6b28a0d884bcf9d5fe4cfb8"
-    },
-    {
-      "path": "assets/el-C5kf_mfQ.js",
-      "bytes": 513646,
-      "sha256": "8f49cd67175e093df4bbe65366deca241505142db7e9bfb494b88d9790476e2e",
-      "localSha256": "8f49cd67175e093df4bbe65366deca241505142db7e9bfb494b88d9790476e2e"
-    },
-    {
-      "path": "assets/uk-CFZ4hBii.js",
-      "bytes": 484631,
-      "sha256": "09a48a7b55ad33c08ffbfba10211bd9c796d070ab658d55b7621a489476d937e",
-      "localSha256": "09a48a7b55ad33c08ffbfba10211bd9c796d070ab658d55b7621a489476d937e"
-    },
-    {
-      "path": "assets/ru-BEX_fK9x.js",
-      "bytes": 482072,
-      "sha256": "85565f146d88b192a94b9b7e7a9f72b3c007f4fd72bfcaed34b52490ead24cb0",
-      "localSha256": "85565f146d88b192a94b9b7e7a9f72b3c007f4fd72bfcaed34b52490ead24cb0"
-    },
-    {
-      "path": "assets/hi-kacvLFRn.js",
-      "bytes": 574068,
-      "sha256": "b5a125ceb87c71b6565dcfe97c2f37566a94cf2940c0c4878a4cbf435235a01d",
-      "localSha256": "b5a125ceb87c71b6565dcfe97c2f37566a94cf2940c0c4878a4cbf435235a01d"
-    },
-    {
-      "path": "assets/ar-MCahGY6d.js",
-      "bytes": 437607,
-      "sha256": "5113e9680f32b2271e986ae88358a754e08113382abf406e9468ff9e4bf69a99",
-      "localSha256": "5113e9680f32b2271e986ae88358a754e08113382abf406e9468ff9e4bf69a99"
-    },
-    {
-      "path": "assets/he-BTJlyhmU.js",
-      "bytes": 416751,
-      "sha256": "8cdca6bcded348e5c82be9f64370fa036feb123d5e83fac34c7e9a74e35c0c0c",
-      "localSha256": "8cdca6bcded348e5c82be9f64370fa036feb123d5e83fac34c7e9a74e35c0c0c"
-    },
-    {
       "path": "assets/zh-AH-lIMHP.js",
       "bytes": 357488,
       "sha256": "c961c224d1a0c4cb838e8b74a1e12eea6ebc02ccd37f37350f1b1dfa1b19801f",
       "localSha256": "c961c224d1a0c4cb838e8b74a1e12eea6ebc02ccd37f37350f1b1dfa1b19801f"
-    },
-    {
-      "path": "assets/zh-TW-CtKzzU9L.js",
-      "bytes": 361583,
-      "sha256": "7748192ee4a0f79d74c381cee9f69a8919af907b816e88f51a2eaa9f4be2df77",
-      "localSha256": "7748192ee4a0f79d74c381cee9f69a8919af907b816e88f51a2eaa9f4be2df77"
-    },
-    {
-      "path": "assets/ja-DIYXJF6J.js",
-      "bytes": 426850,
-      "sha256": "3b7a3b6eb7dcfec67644b1bbd7e5054fd13d01e8d1b130eaffac92550432aeb5",
-      "localSha256": "3b7a3b6eb7dcfec67644b1bbd7e5054fd13d01e8d1b130eaffac92550432aeb5"
-    },
-    {
-      "path": "assets/ko-DocaHqx7.js",
-      "bytes": 393240,
-      "sha256": "e28b5c17a9a90bd492f00d099c25a003cb277cc7dc55ea3c4141248aad9a0f2b",
-      "localSha256": "e28b5c17a9a90bd492f00d099c25a003cb277cc7dc55ea3c4141248aad9a0f2b"
     },
     {
       "path": "assets/iosevka-400-DnzhOSIo.woff2",
@@ -365,12 +245,40 @@
   "localEdits": {
     "index.html": [
       "absolute refs -> relative (href=\"/x\" -> \"./x\")",
-      "added pe-defaults.js (first visit: dark + Simplified Chinese)",
-      "added assets/pe-overrides.css (Chinese sidebar width, blog dark background)",
-      "added .pe-back link to blog home + file:// fallback notice"
+      "added pe-defaults.js（首次进入浅色 + 简体中文；主题只由读者选择决定）",
+      "added assets/pe-overrides.css（顶栏三段式、字体、中文宽度）",
+      "added .pe-back link + file:// fallback notice",
+      "顶栏改成三段式：品牌靠左 / 搜索水平居中 / 其余按钮靠右；原来的中间类别按钮（学习、练习…）不再展示",
+      "站名固定为中文「图解网络协议」，由 pe-defaults.js 改写 h1 文本（不随界面语言变化）",
+      "只保留中文与英语：已删除其它 19 种语言的文案分包（ar/de/el/es/fr/he/hi/id/it/ja/ko/nl/pl/pt/ru/tr/uk/vi/zh-Hant），语言菜单只显示 中文 / English，残留语言值会收敛到中文"
+    ],
+    "site.webmanifest": [
+      "start_url / scope / icons -> relative：图标原本是 /icon-192.png，挂在 /apps/protocol-explorer/ 下会 404"
     ],
     "assets/index-CwjpA-vk.css": [
       "font urls /assets/*.woff2 -> ./*.woff2"
     ]
-  }
+  },
+  "removedLanguageChunks": [
+    "assets/ar-MCahGY6d.js",
+    "assets/de-CkTXFfkZ.js",
+    "assets/el-C5kf_mfQ.js",
+    "assets/es-CWfXW5jh.js",
+    "assets/fr-C5eMvhxr.js",
+    "assets/he-BTJlyhmU.js",
+    "assets/hi-kacvLFRn.js",
+    "assets/id-DSv3w2E0.js",
+    "assets/it-C2pCPOTd.js",
+    "assets/ja-DIYXJF6J.js",
+    "assets/ko-DocaHqx7.js",
+    "assets/nl-iZ_6hecB.js",
+    "assets/pl-C7_zAHkL.js",
+    "assets/pt-1gauOvPm.js",
+    "assets/ru-BEX_fK9x.js",
+    "assets/sq-DbBXtt-d.js",
+    "assets/tr-Bud-ECdT.js",
+    "assets/uk-CFZ4hBii.js",
+    "assets/vi-BtObyLa_.js",
+    "assets/zh-TW-CtKzzU9L.js"
+  ]
 }

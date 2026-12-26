@@ -1,0 +1,511 @@
+{
+  "origin": "https://well-kept-secrets.vercel.app/",
+  "mirroredAt": "2026-12-08",
+  "note": "静态镜像：原站为 Vite 构建的纯前端应用，无后端接口。",
+  "assets": [
+    {
+      "path": "apple-touch-icon.png",
+      "bytes": 4549,
+      "sha256": "939033fcf7ad17e835c2bba2e3936ac69506ffeed2ade366dfc316393de18213"
+    },
+    {
+      "path": "assets/ai-agents-BqS5Qe1h.js",
+      "bytes": 17990,
+      "sha256": "7ec8c7fd17878809f1289008c1fe8124ca74cea63878b3a23ee6b7f5c488e536"
+    },
+    {
+      "path": "assets/ai-bug-hunters-DBy3NhK9.js",
+      "bytes": 17830,
+      "sha256": "03cc12f863869048d4f16ddd8ab10fbd655202144f74cdd3240f227d1a065024"
+    },
+    {
+      "path": "assets/ai-vs-encryption-DNUWWUuf.js",
+      "bytes": 18249,
+      "sha256": "c001d775b5218f1337cc4eecc4040475e6ea03db46745f747096de194c0c63de"
+    },
+    {
+      "path": "assets/anatomy-of-a-breach-CxwEyO-2.js",
+      "bytes": 17944,
+      "sha256": "c3744c6ca6e10978d49533d25f0475bb62cb12874a7bb5c97a070a436621aa16"
+    },
+    {
+      "path": "assets/bank-heists-A7zuwJAP.js",
+      "bytes": 20568,
+      "sha256": "2982db0fc4374027320164391fe1f73ea0ef45605c0b711087797852298e57e5"
+    },
+    {
+      "path": "assets/bgp-WFPm-_WC.js",
+      "bytes": 20825,
+      "sha256": "146a02c785e8fb81c899cdc6f14c98211ddbf029000bfa47fad70c336f4ec815"
+    },
+    {
+      "path": "assets/bitcoin-keys-CiiHd1NQ.js",
+      "bytes": 16634,
+      "sha256": "ca647cfa8c09e6fc4af4250e94be13bbf027db5b5d2def3d6a99ec1177d13e22"
+    },
+    {
+      "path": "assets/bitcoin-transaction-eP590gdi.js",
+      "bytes": 14348,
+      "sha256": "f9831635443aee0da7b6d86eb18d3069c4c712174cecda39f8138479023973e0"
+    },
+    {
+      "path": "assets/bitcoin-vs-quantum-xA1iLd3w.js",
+      "bytes": 16574,
+      "sha256": "08f065178b77bc42d801942b1c0fadccc5dfc8685cd90bd243d4e82a67a56ebd"
+    },
+    {
+      "path": "assets/block-modes-C5urNOkf.js",
+      "bytes": 12736,
+      "sha256": "e89d54fb192a2e753b59cca27b158ec7fc6c4627595e8630914b52e662b85121"
+    },
+    {
+      "path": "assets/blockchain-C946njP6.js",
+      "bytes": 17487,
+      "sha256": "b9b1b08d40ece9b057e8d679d558b820d7682576bc4710c2da3a609275b52901"
+    },
+    {
+      "path": "assets/breaking-bitcoin-uO7appSk.js",
+      "bytes": 20429,
+      "sha256": "6039292162257ace1296bfd1fcc095e566c4bac8bfa5341f21904138384faf16"
+    },
+    {
+      "path": "assets/breaking-rsa-2048-Bs_3wVjN.js",
+      "bytes": 16279,
+      "sha256": "9d3560fff69a93a43b72edf49c32fca1872e55d693f93bb9ac6ea965eab2ecc6"
+    },
+    {
+      "path": "assets/cables-satellites-BOdbYVgy.js",
+      "bytes": 20849,
+      "sha256": "69995bc6181207c71aaabd3f8a1134d3e5b3d7284d3c3cac7891e47deeb2a9e1"
+    },
+    {
+      "path": "assets/caesar-to-enigma-ZD6rke2D.js",
+      "bytes": 15913,
+      "sha256": "3bca175c6a4b49b1cc42d60506d107adebe6fba7a37d4a4aa7d7195915d05e88"
+    },
+    {
+      "path": "assets/cafe-mitm-B56Mik9V.js",
+      "bytes": 14722,
+      "sha256": "0a22d82f951d35a25035b4e7b93a80bb4ca6476d041a202b3b465d70eaa26aa3"
+    },
+    {
+      "path": "assets/card-payment-BiwKWgjw.js",
+      "bytes": 17221,
+      "sha256": "00e54b39dfff183bf5bb5379e7347a74bd0e43acb1caa105de8145ccd2c7bea7"
+    },
+    {
+      "path": "assets/certificates-RvklqEHd.js",
+      "bytes": 14849,
+      "sha256": "c47f0c4cab25a2ca931a5b05ca2073803d6ffddef8b5a751560a7c6ddc7d66db"
+    },
+    {
+      "path": "assets/contactless-CA6RL45W.js",
+      "bytes": 17951,
+      "sha256": "ae2909c0d70ae88e4dec5f48bc99e1ba35ec79cdddc410a4050074e4b1b4e05d"
+    },
+    {
+      "path": "assets/crypto-heists-BhQW1yID.js",
+      "bytes": 19847,
+      "sha256": "8ad4eb329a4d3b3c5049f713983522de6a1edf3a3d316363313603267ea846cf"
+    },
+    {
+      "path": "assets/deepfakes-g7BNl4Pm.js",
+      "bytes": 16825,
+      "sha256": "45879eef55d4c83cf22e272b518c3e7fc35147cce2602b842e1c7add1dad4b88"
+    },
+    {
+      "path": "assets/dns-0bASEpdp.js",
+      "bytes": 15936,
+      "sha256": "accecbbeb746133c647ee73df92e175dbec16de8ca6673519486189019a66abb"
+    },
+    {
+      "path": "assets/double-spend-D5vfSdSZ.js",
+      "bytes": 14428,
+      "sha256": "da0b9e493f90da439d306e02c65b2de1a5ca8869bebcba94254756324024c1d7"
+    },
+    {
+      "path": "assets/e2e-encryption-WX7pLVrB.js",
+      "bytes": 18464,
+      "sha256": "06efb0bb8c931546eda28cf8633deaab9e16c4fb6c6fea51bed8a3e2521d5bd6"
+    },
+    {
+      "path": "assets/elliptic-curves-0Dg9n6mL.js",
+      "bytes": 15132,
+      "sha256": "91f425bfd6afeed9cbcc7dcf07393ea9b5bd11232ed779b4ecdf4586f20b3201"
+    },
+    {
+      "path": "assets/error-correction-DBS4vTq7.js",
+      "bytes": 15792,
+      "sha256": "e3e4cee34cb92e1bf463741a8e944d5120ad742fe5c2856cd5dc9495acb6128e"
+    },
+    {
+      "path": "assets/factoring-CpTLZibU.js",
+      "bytes": 14673,
+      "sha256": "08f5afd519064ff1ec7dd4ac806b2b1d839b6127e0f1104d0d0e837d0a99da8b"
+    },
+    {
+      "path": "assets/grover-kwSRzpfW.js",
+      "bytes": 15102,
+      "sha256": "fbbf682ba5628c49569a0b43d98a715d62998fc9bf100d3c2e648a5363a706a6"
+    },
+    {
+      "path": "assets/guarding-models-BRE-mk4h.js",
+      "bytes": 17045,
+      "sha256": "139ae165726995cb7e5812c91bae42aa892ced58f56915786a34f01ff9e984e7"
+    },
+    {
+      "path": "assets/hard-problems-Bs_WCui_.js",
+      "bytes": 13344,
+      "sha256": "ca9746f9f648ec67b3dd705e0b9687812200e72ca3e8988edc4c768b809143bf"
+    },
+    {
+      "path": "assets/harvest-now-C-5xbD5s.js",
+      "bytes": 15841,
+      "sha256": "e6661927bac354a502ccd85760e76464fd13810aea45c4139154af0357cc386e"
+    },
+    {
+      "path": "assets/hashing-DLO-xC9J.js",
+      "bytes": 12762,
+      "sha256": "c566b1cc805460daf5da846e87a62faf5ca64740dd269fce2cbddbea187abad4"
+    },
+    {
+      "path": "assets/how-wifi-works-D8E3U9Cm.js",
+      "bytes": 12520,
+      "sha256": "b41cd63843289de1d81e022c93cb47b9df890069c2d7f6411553abf30c071122"
+    },
+    {
+      "path": "assets/http-in-the-clear-D_aY_vE8.js",
+      "bytes": 14506,
+      "sha256": "a9cdf63c3a408eee4902648f78bcb044a98aa82540cbafc80096ae36578f6fe3"
+    },
+    {
+      "path": "assets/index-6jFTgAKq.css",
+      "bytes": 58084,
+      "sha256": "28fa407813202ae256fdb9832a44830e13868a4ed95e4adacc9ccb80e3651201"
+    },
+    {
+      "path": "assets/index-BOXfxVzk.js",
+      "bytes": 1520634,
+      "sha256": "fb5a4c93853f1991669c46d841bf2f0582b30455463326594ba6c048f01d73a9"
+    },
+    {
+      "path": "assets/interference-BepUMqYy.js",
+      "bytes": 10982,
+      "sha256": "20cd51240c0dfecc371d98b7e746dc7cf9e023aedce09b2a2a99ebaf4b4eeb9a"
+    },
+    {
+      "path": "assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2",
+      "bytes": 9004,
+      "sha256": "ee863198077f3093ffa81c072581cc4bd608a04e60a8a9c0b846396ce4f14109"
+    },
+    {
+      "path": "assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2",
+      "bytes": 15196,
+      "sha256": "79bfdab9ba467e26eea4122e6f2567e188dd8a09a8c730d501fc487c4ab99c6e"
+    },
+    {
+      "path": "assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+      "bytes": 40404,
+      "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+    },
+    {
+      "path": "assets/key-exchange-DOx6f0My.js",
+      "bytes": 15507,
+      "sha256": "607e08fb18fa45b49b796a424959e3faccdf7b6d7294dbd6a7ebed8fb8f37203"
+    },
+    {
+      "path": "assets/keys-brute-force-DQQM1QGQ.js",
+      "bytes": 12216,
+      "sha256": "4d004f6aa7f0de693eda804c3fd0c549d5ea015bc4cca98cb85bf9da867c0b89"
+    },
+    {
+      "path": "assets/lattices-DQkkvTuS.js",
+      "bytes": 17452,
+      "sha256": "8844f099df835b08bda29eb0c7b6e94586d5accac7d87ec03653418c730c07ec"
+    },
+    {
+      "path": "assets/lessons-zh-Hans-BpfkozKZ.js",
+      "bytes": 1285677,
+      "sha256": "962700d4dc6817e9071d4d64165b22fce4c5d648cae4c7244a87c892b403de8a"
+    },
+    {
+      "path": "assets/memory-bugs-B-rgWvMU.js",
+      "bytes": 17355,
+      "sha256": "86a0b90ffe75c865e5e4f8ade7d2f65cf1ad4ce094520a0c03888e316a3c9e73"
+    },
+    {
+      "path": "assets/ml-kem-AbQcISF3.js",
+      "bytes": 15724,
+      "sha256": "71aeccbb592a477dd5946251807ee3100e5a38d90f18030b43617bab3e52faba"
+    },
+    {
+      "path": "assets/oauth-DyJBozso.js",
+      "bytes": 15448,
+      "sha256": "1651bf345a64a9e841088d6a4d3d1403f649b540964e661eaeef4ae301abdf0a"
+    },
+    {
+      "path": "assets/one-bad-update-cmVsh78l.js",
+      "bytes": 18473,
+      "sha256": "4f6208521cf999e00b6aba61a7da1ab99bb213d030a3b8f493d3bff644c65a3b"
+    },
+    {
+      "path": "assets/online-payments-Ddcjx2KF.js",
+      "bytes": 19851,
+      "sha256": "42923b7986d1abafcd7c2b67e0e088dde0dc7d6717602bbb2cba5f6ff9227340"
+    },
+    {
+      "path": "assets/passkeys-BTcZheUK.js",
+      "bytes": 11924,
+      "sha256": "f219f2e2337c5515ffd1b833d98c36c7190ffc6e651a1b7c2423dd40d542ed64"
+    },
+    {
+      "path": "assets/password-storage-B474Tbj3.js",
+      "bytes": 15370,
+      "sha256": "bc83a2564b7662a3a0f528c2dc75922eec718082945f077776c0270cb47f02ad"
+    },
+    {
+      "path": "assets/phishing-2fa-FjfHw2ww.js",
+      "bytes": 15659,
+      "sha256": "a92e385ae2b9c59f7bf853698b51e5236a92200ea8c09cb3dd31df76f64e7c07"
+    },
+    {
+      "path": "assets/poisoned-models-DEHJ_7TU.js",
+      "bytes": 17394,
+      "sha256": "17487a03c9d9e2f38d82d925fda91079217c487a4d0007c2e949bfce24b353a0"
+    },
+    {
+      "path": "assets/power-grid-CHwrFA0R.js",
+      "bytes": 18533,
+      "sha256": "c63bd4c39493c3b4862a3f7e0ac48471cb6e3eca2a5d2aa8997b8fbaee1668ab"
+    },
+    {
+      "path": "assets/pq-messaging-CNhIDEzA.js",
+      "bytes": 16032,
+      "sha256": "06280ec83278b6f4a3b8264918d2f0edc15de147e85aa6c1f42dbe901b2594f5"
+    },
+    {
+      "path": "assets/pq-migration-C8f6FnXA.js",
+      "bytes": 15536,
+      "sha256": "88e5ec708d962fbf293dd74a9de87130f434bf1cb6311220f892d8b3efd24bc0"
+    },
+    {
+      "path": "assets/pq-signatures-BitHknMK.js",
+      "bytes": 13797,
+      "sha256": "1a815c7743041b5c027f2ab385d8a836d61992fe3310a9497907277956d4e512"
+    },
+    {
+      "path": "assets/pq-tls-DtTgZfAe.js",
+      "bytes": 16229,
+      "sha256": "963934d7b66a135a447501153b8636a4e5db6b5fb742332a7f9000a28b188d57"
+    },
+    {
+      "path": "assets/prompt-injection-D-suyVV1.js",
+      "bytes": 18627,
+      "sha256": "f7b6272e8c05ea984e26bc679ef4827c2667adfe373672f8ea6a90d3e5b3a812"
+    },
+    {
+      "path": "assets/quantum-headlines-DpwHqmxw.js",
+      "bytes": 17103,
+      "sha256": "beedc8946a8985a2e8bb49380fdb6352eb904d43589be28a2b4e68c6f89b8f92"
+    },
+    {
+      "path": "assets/qubits-Cw8ZZ8GT.js",
+      "bytes": 14331,
+      "sha256": "56f0dcd5592bab4d6744fa74332e71eed49e1342bcc751354cef2007f7a619ea"
+    },
+    {
+      "path": "assets/randomness-Jm2XOkkI.js",
+      "bytes": 12890,
+      "sha256": "f92bb82855fa720ab1b9d1b38f268d1923f3e299dfabdf3c94e3773047ee2a58"
+    },
+    {
+      "path": "assets/ransomware-Bhj6Hd6h.js",
+      "bytes": 18677,
+      "sha256": "0807720987f8ab057bff209a074da4ed2f556f5762ccae8747e3bd13bb2012c3"
+    },
+    {
+      "path": "assets/rsa-fJVYnPM7.js",
+      "bytes": 15415,
+      "sha256": "d9d0b66fb7a8d76ecdd6247a0fe950e1e22a00a89e279583e79023be47c077c7"
+    },
+    {
+      "path": "assets/security-goals-BjickVVf.js",
+      "bytes": 13452,
+      "sha256": "0127d12ec9deac0094814775e6cec2b325bbf0a117e150e4f4d5fd1ca76739f7"
+    },
+    {
+      "path": "assets/sessions-cookies-Bcpf9OV4.js",
+      "bytes": 14632,
+      "sha256": "d0b7fd0f81b8db39da9a75074a6bcbf270cc504c786fefc9fcf7dfea21acf866"
+    },
+    {
+      "path": "assets/shor-5d0hNsA9.js",
+      "bytes": 14260,
+      "sha256": "5647f82699f79f4cb3caebd26496fab903f47eeefddb79cdfed259250140f308"
+    },
+    {
+      "path": "assets/signatures-BSPIrTGP.js",
+      "bytes": 13828,
+      "sha256": "b9d71839018fbef9636494d90c50e0219fdf733a3d79f47a8ee2b89163e2cf3c"
+    },
+    {
+      "path": "assets/smart-contracts-9NAIb07G.js",
+      "bytes": 20753,
+      "sha256": "6fb25c44ba59c885ad406e8bad137a78e0deac1aaa5845568535741e34b3993d"
+    },
+    {
+      "path": "assets/sql-injection-CeEX8xcL.js",
+      "bytes": 16075,
+      "sha256": "e138397c11022665c424365860892253846fbbbc9332e8452df1fa7f1cf368f6"
+    },
+    {
+      "path": "assets/ssl-stripping-BXKLbiRS.js",
+      "bytes": 11966,
+      "sha256": "fc8e26213b99dfcc04aaca2e43e327a9b65b730fb28cb65480e4eada423a82b0"
+    },
+    {
+      "path": "assets/stripe-to-chip-UEO33KZN.js",
+      "bytes": 18141,
+      "sha256": "4b809f9ae267670e334a98b4942c86431744ae1b29224c836c45a43b495c48bc"
+    },
+    {
+      "path": "assets/stuxnet-CcAYkMrl.js",
+      "bytes": 16642,
+      "sha256": "ec87cf3a42d754413843d4ad6f3caaeb687e9bf695660899292da68c7a173ffb"
+    },
+    {
+      "path": "assets/supply-chain-BlWH_p72.js",
+      "bytes": 18419,
+      "sha256": "d569be0474a3c50f696d0edf0dae1ce9a47eb0b4995c0c61ba6371b46ce488bb"
+    },
+    {
+      "path": "assets/tamper-seals-DFikfjVR.js",
+      "bytes": 13386,
+      "sha256": "ceec1065165dc1579505494455bb19a49d0482a60aa05679c6175d408d5f89ef"
+    },
+    {
+      "path": "assets/telecom-BU_folKT.js",
+      "bytes": 20330,
+      "sha256": "c72e134c3d4a02e688d87ffa250ecf31aecc60c08bdb1c9f0e44a25ef9125a53"
+    },
+    {
+      "path": "assets/tls-handshake-CfZ-Y6Nm.js",
+      "bytes": 16355,
+      "sha256": "17a46f2a645effe74f2f7ddcb37918793a752645e1d6c640e43850afbc1c409a"
+    },
+    {
+      "path": "assets/ui-B6FV1oQV.js",
+      "bytes": 30542,
+      "sha256": "ff99c8a29bcb5063cc46dc8c4cce478e563b4967767b05e68315ca9dfcff7879"
+    },
+    {
+      "path": "assets/vpn-tor-BLVo2UIR.js",
+      "bytes": 19981,
+      "sha256": "9d14e30d63752ff112ec46ff16038b13d3d52d61e4d5ad3a80b003b5119c38e7"
+    },
+    {
+      "path": "assets/wep-CWX8_Nkq.js",
+      "bytes": 13923,
+      "sha256": "d25f218c9a338db572cc80e1941dbba08aac4b8b8044c848027088d121daae7d"
+    },
+    {
+      "path": "assets/what-breaks-the-world-B-fT-y7x.js",
+      "bytes": 17648,
+      "sha256": "0039f94ef7f3daaec7b95ec28c1e47ca67dfa169c4159c1786d99dd5c7090843"
+    },
+    {
+      "path": "assets/what-runs-on-crypto-uYuitL-F.js",
+      "bytes": 12520,
+      "sha256": "acaf95679b5801f8edfe6d4a1f47ef02c2c111965eb94af993236dbe08ff9640"
+    },
+    {
+      "path": "assets/who-is-on-the-wire-D-fs8n_d.js",
+      "bytes": 9581,
+      "sha256": "43591b89511aeaeb720d09e2ac443fb8e16341c0bcf672650be53f1a1c3fedc5"
+    },
+    {
+      "path": "assets/wifi-cracking-CxmOPGua.js",
+      "bytes": 14452,
+      "sha256": "670e048c147d79fa295155bcb16f67378937faa23e1399a0cb1436472f64410a"
+    },
+    {
+      "path": "assets/wpa2-CrA8fk6c.js",
+      "bytes": 13107,
+      "sha256": "0a59bde7ca57eb818462a7135f241c85029f5cb2fd3dcad7c8506c64a0a0d762"
+    },
+    {
+      "path": "assets/xss-2zr7dHHr.js",
+      "bytes": 17515,
+      "sha256": "480f239768f9fc5c27507f4853f1333781f4ef66d6bc18f2b04606214287d6f1"
+    },
+    {
+      "path": "assets/zero-days-BWtwWXy-.js",
+      "bytes": 14957,
+      "sha256": "67e5db0e5d3afc6ebfe12bb7dbcaa3343d1826264ce44e60d0fc28489d2e4a74"
+    },
+    {
+      "path": "icon-192.png",
+      "bytes": 4965,
+      "sha256": "94affad9701f6a1aae68ab57d171d5eec884caf2b9ceae3ca26993d1ef7bf739"
+    },
+    {
+      "path": "icon-512.png",
+      "bytes": 16623,
+      "sha256": "55a9b5fb9f55f838ffaa751ecd19a21d77c7d2b4a136c1a057d1430df8abdd55"
+    },
+    {
+      "path": "index.html",
+      "bytes": 9541,
+      "sha256": "4e8a841a570e02647501c0feb15bc05dc20f03eaee1a3f96048442eafc65c367"
+    },
+    {
+      "path": "og.jpg",
+      "bytes": 96829,
+      "sha256": "c6da3013e2b2341f386dbc58658153a280004b3dd8248b678b9b2d08e4f1f335"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 82,
+      "sha256": "65617a8a89bebeac0dc13d4fa72f7ca8a21d4d178273322684888bd159eb439e"
+    },
+    {
+      "path": "site.webmanifest",
+      "bytes": 723,
+      "sha256": "3c483c42c477f5f68c856c3dbf2e18d72ad6b491dfef3841068ba879177c8ac1"
+    },
+    {
+      "path": "wks-defaults.js",
+      "bytes": 1548,
+      "sha256": "0d4bf1621add252c99f46e4bca36f68fdd72dcb94f71bc48f144ce8135e3003d"
+    },
+    {
+      "path": "wks-overrides.css",
+      "bytes": 5537,
+      "sha256": "6cfb26d871034cd987215b149621e2ac988600cc24fb93c4a30e610364904d75"
+    }
+  ],
+  "localEdits": {
+    "index.html": [
+      "所有 /assets/* 改为 ./assets/*（子目录与 file:// 可用）",
+      "新增 wks-defaults.js（首次进入深色 + 中文；语言/主题只由读者选择决定）",
+      "新增 wks-overrides.css 引用",
+      "新增「← 返回博客」链接（../../index.html#/tools）"
+    ],
+    "wks-overrides.css": [
+      "字体：--font 由 JetBrains Mono 换成 Inter Variable，与另外三个工具同一套字形（字体文件借自 apps/byte-sized-algorithms/assets/）",
+      "深色主题黑灰层级对齐算法实验室；只中和纸/卡/线/中性令牌与对应调色板档位",
+      "顶栏改成三段式：品牌靠左 / 搜索水平居中 / 其余按钮靠右；原来的中间类别按钮（学习、练习…）不再展示",
+      "站名固定为中文「密码学与网络安全基础」（不随界面语言变化）",
+      "只保留中文与英语：已删除其它 19 种语言的文案分包（ar/de/el/es/fr/he/hi/id/it/ja/ko/nl/pl/pt/ru/tr/uk/vi/zh-Hant），语言菜单只显示 中文 / English，残留语言值会收敛到中文"
+    ],
+    "wks-defaults.js": [
+      "新增：首次进入深色；语言只留中/英，旧值与 ?lang= 均收敛到中文"
+    ],
+    "assets/index-BOXfxVzk.js": [
+      "未改动（原站只用 ?lang= 参数，没有路径路由）"
+    ],
+    "site.webmanifest": [
+      "start_url / scope / icons 改为相对路径"
+    ]
+  }
+}
