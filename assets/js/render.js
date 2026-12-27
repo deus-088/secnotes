@@ -75,8 +75,7 @@
     }
     if (code.querySelectorAll('span[class^="hljs-"]').length > 1) return;
 
-    var text = code.textContent;
-    if (text.length < 6) return;
+    if (raw.length < 6) return;
 
     var out = '';
     /* 不切字符串：payload 里的单引号本来就不闭合，按字符串处理又会把整段吞成一个
@@ -84,8 +83,8 @@
     var re = /(--[^\n]*|#[^\n]*)|([A-Za-z_][A-Za-z0-9_]*)|(\d+)/g;
     var last = 0;
     var m;
-    while ((m = re.exec(text))) {
-      out += esc(text.slice(last, m.index));
+    while ((m = re.exec(raw))) {
+      out += esc(raw.slice(last, m.index));
       if (m[1]) out += '<span class="hljs-comment">' + esc(m[1]) + '</span>';
       else if (m[2]) {
         out += SQL_WORD.test(m[2])
@@ -94,7 +93,7 @@
       } else if (m[3]) out += '<span class="hljs-number">' + esc(m[3]) + '</span>';
       last = m.index + m[0].length;
     }
-    out += esc(text.slice(last));
+    out += esc(raw.slice(last));
 
     code.innerHTML = out;
     code.setAttribute('data-highlighted', 'yes');
@@ -253,7 +252,7 @@
   /* 作者常把代码围栏紧贴句子（如 `响应为```html` 或闭合后紧跟 ` ```正常访问 `），
      按 CommonMark 会被当成跨段落行内代码吞掉大段正文。这里只整理非代码正文行的围栏位置，
      让围栏起始行与闭合行各自独立成行，不改写围栏内部任何代码。 */
-  function normalizeFences(markdown, slug) {
+  function normalizeFences(markdown, slug, sourceLines) {
     var source = String(markdown == null ? '' : markdown).replace(/\r\n?/g, '\n');
     // 两处已确认的历史笔误只在对应文章、围栏仍不成对时修复。
     // 其他文章中的标题状注释和用长围栏包裹的 Markdown 示例必须原样保留。
@@ -264,6 +263,8 @@
     var lines = source.split('\n');
     var out = [], fence = null;
     for (var i = 0; i < lines.length; i++) {
+      // 编辑器可选的行号映射。紧贴正文的围栏拆成两行时，两行归属于同一源行。
+      if (sourceLines) sourceLines[out.length] = i;
       var line = lines[i];
       if (!fence) {
         var mHead = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
@@ -303,10 +304,6 @@
       }
     }
     return out.join('\n');
-  }
-
-  function normalizeHeadings(markdown, slug) {
-    return normalizeFences(markdown, slug);
   }
 
   /* 安全 payload 原样显示：代码块与行内代码不动；正文 HTML 标签（除 <br> 外）一律转义为字面文本；~~ 防删除线。 */
@@ -361,7 +358,7 @@
     ta.style.inset = '0 auto auto 0';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
-    var ok = false;
+    var ok;
     try {
       ta.focus({ preventScroll: true });
       ta.select();
@@ -721,7 +718,7 @@
       var inst = (typeof g.Marked === 'function') ? new g.Marked({ gfm: true }) : null;
       if (inst && typeof inst.use === 'function') {
         inst.use({ tokenizer: { del: function () { return undefined; } } });
-        _markedInst = { parse: function (md) { return inst.parse(md); } };
+        _markedInst = inst;
         return _markedInst;
       }
     } catch (e) {}
@@ -744,11 +741,21 @@
       return [];
     }
 
-    var mdSrc = expandWikiLinks(protectPayloadLiterals(normalizeHeadings(markdown, opts && opts.slug)), opts);
+    // 仅编辑器请求块位置。复用本次解析，不往正文 HTML 插标记或再跑一次解析器。
+    var tokens, hooks, sourceLines;
+    if (opts && typeof opts.onBlocks === 'function' && typeof global.marked.Hooks === 'function') {
+      sourceLines = [];
+      hooks = new global.marked.Hooks();
+      hooks.processAllTokens = function (items) { tokens = items; return items; };
+    }
+    var normalized = normalizeFences(markdown, opts && opts.slug, sourceLines);
+    var mdSrc = expandWikiLinks(protectPayloadLiterals(normalized), opts);
     var parser = getMarked();
-    var raw = parser.parse(mdSrc);
+    var raw = hooks ? parser.parse(mdSrc, { hooks: hooks }) : parser.parse(mdSrc);
     root.innerHTML = sanitize(raw);
-    return enhance(root, opts);
+    var headings = enhance(root, opts);
+    if (tokens) opts.onBlocks(tokens, mdSrc, sourceLines);
+    return headings;
   }
 
   global.SecRender = {
@@ -760,7 +767,7 @@
     highlight: highlight,
     enrichSql: enrichFlatSql,
     slugifyHeading: slugifyHeading,
-    normalizeHeadings: normalizeHeadings,
+    normalizeHeadings: normalizeFences,
     splitCodeSegments: splitCodeSegments,
     protectPayloadLiterals: protectPayloadLiterals,
     WIKI_ALIAS: WIKI_ALIAS,

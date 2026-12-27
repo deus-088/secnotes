@@ -1,12 +1,14 @@
-/* 在文章样式之后载入。代码、语言与复制按钮同一行起排。 */
+/* 在文章样式之后载入。代码区占满整行，语言与复制按钮浮在右上角一小块毛玻璃浮层里。 */
 @media screen {
-  .post-body .code-block.riso-code {
+  .post-body .code-block.riso-code,
+  .code-block.riso-code {
     --plate: #1D2336;
     --hairline: #ffffff24;
     --code-ui: #C1CAE3;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
+    --glass-bg: rgba(38, 47, 74, .72);
+    --glass-bg-hover: rgba(24, 31, 52, .88);
+    position: relative;
+    display: block;
     margin: 1.15em 0;
     border: 1px solid var(--code-border, #1E2235);
     border-radius: 0;
@@ -16,81 +18,163 @@
     overflow: hidden;
     box-shadow: none;
   }
-  html[data-theme="dark"] .post-body .code-block.riso-code {
+  html[data-theme="dark"] .post-body .code-block.riso-code,
+  html[data-theme="dark"] .code-block.riso-code {
     --plate: #0B1020;
-    --code-border: rgba(232,226,213,.38);
+    --code-border: rgba(232, 226, 213, .38);
     --hairline: #ffffff29;
+    --glass-bg: rgba(24, 32, 56, .74);
+    --glass-bg-hover: rgba(14, 20, 38, .9);
   }
-  .post-body .riso-code .code-toolbar {
-    /* 语言和按钮共用第一行右端的同一个位置，按钮始终可点。 */
-    grid-area: 1 / 2;
-    display: grid;
-    margin: 2px 5px 0 0;
-    min-height: 0;
-    padding: 0;
+
+  /* 右上角毛玻璃小浮层：绝对定位，不再占用右边一整列 */
+  .code-block.riso-code .code-toolbar {
+    --tb-px: 9px;
+    --tb-py: 3px;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 0;
-    background: none;
-    border: 0;
-  }
-  .post-body .riso-code .code-toolbar::before { content: none; }
-  .post-body .riso-code .code-lang,
-  .post-body .riso-code .copy-btn {
-    grid-area: 1 / 1;
-    position: static;
-    border-radius: 0;
-    min-width: 52px;
-    height: 44px;
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
     margin: 0;
-    padding: 0 2px;
-    white-space: nowrap;
-    text-align: center;
+    padding: var(--tb-py) var(--tb-px);
+    border: 1px solid rgba(193, 202, 227, .2);
+    border-radius: 6px;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+    box-shadow: 0 2px 10px rgba(5, 8, 20, .2);
+    transition: background-color .18s ease, border-color .18s ease;
   }
-  .post-body .riso-code .code-lang {
+  .code-block.riso-code .code-toolbar::before { content: none; }
+
+  .code-block.riso-code .code-lang {
+    position: static;
     display: block;
-    background: none;
+    grid-area: auto;
+    margin: 0;
+    padding: 0;
+    max-width: 120px;
+    min-width: 0;
+    height: auto;
     border: 0;
-    pointer-events: none;
-    user-select: none;
+    border-radius: 0;
+    background: none;
     color: var(--code-ui);
-    font: 600 12px/44px Consolas, 'DM Mono', monospace;
+    font: 600 11px/1.5 Consolas, 'DM Mono', monospace;
     text-transform: uppercase;
     letter-spacing: .065em;
-    max-width: 11em;
+    white-space: nowrap;
+    text-align: center;
     overflow: hidden;
     text-overflow: ellipsis;
+    pointer-events: none;
+    user-select: none;
+    opacity: 1;
+    transition: opacity .16s ease;
   }
-  .post-body .riso-code .copy-btn {
+
+  .code-block.riso-code .copy-btn {
+    position: absolute;
+    top: var(--tb-py, 3px);
+    right: var(--tb-px, 9px);
+    bottom: var(--tb-py, 3px);
+    left: var(--tb-px, 9px);
     z-index: 1;
-    background: var(--plate);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    padding: 2px 8px;
     border: 0;
-    opacity: 0;
-    color: #fff;
+    border-radius: 5px;
+    background: transparent;
+    color: #EAF0FF;
     font: 500 12px/1.4 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    white-space: nowrap;
+    text-align: center;
     cursor: pointer;
-    transition: none;
+    opacity: 0;
+    transition: opacity .16s ease, background-color .16s ease, color .16s ease;
   }
-  .post-body .riso-code .copy-btn:is(:hover, :focus-visible) { background: var(--plate); color: #fff; }
-  .post-body .riso-code .copy-btn:focus-visible { opacity: 1; }
+  .code-block.riso-code .copy-btn:is(:hover, :focus-visible) {
+    background: rgba(142, 168, 255, .18);
+    color: #fff;
+  }
+  .code-block.riso-code .copy-btn.done { color: #87E9BC; }
+  .code-block.riso-code .copy-btn.failed { color: #FF98AC; }
+
+  /* 鼠标划过代码框（或键盘聚焦工具条 / 复制后反馈态）：语言淡出，复制浮现 */
+  .code-block.riso-code .copy-btn.done,
+  .code-block.riso-code .copy-btn.failed {
+    opacity: 1;
+  }
+  .code-block.riso-code:has(.copy-btn.done) .code-lang,
+  .code-block.riso-code:has(.copy-btn.failed) .code-lang {
+    opacity: 0;
+  }
+  .code-block.riso-code .copy-btn:focus-visible,
+  .code-block.riso-code pre:focus-visible {
+    outline: 2px solid #8EA8FF;
+    outline-offset: -2px;
+  }
+
   @media (hover: hover) {
-    .post-body .riso-code .copy-btn:hover { opacity: 1; }
+    .code-block.riso-code:hover .code-toolbar,
+    .code-block.riso-code .code-toolbar:focus-within {
+      background: var(--glass-bg-hover);
+      border-color: rgba(142, 168, 255, .42);
+    }
+    .code-block.riso-code:hover .copy-btn,
+    .code-block.riso-code .code-toolbar:focus-within .copy-btn {
+      opacity: 1;
+    }
+    .code-block.riso-code:hover .code-lang,
+    .code-block.riso-code .code-toolbar:focus-within .code-lang {
+      opacity: 0;
+    }
+    .code-block.riso-code .code-lang { transition-delay: .06s; }
+    .code-block.riso-code .copy-btn { transition-delay: .04s; }
   }
+
+  /* 触屏无悬停：语言与复制并排常驻在小浮层里 */
   @media (hover: none) {
-    .post-body .riso-code .copy-btn:is(:active, .done, .failed) { opacity: 1; }
+    .code-block.riso-code .code-toolbar { gap: 8px; padding: 4px 8px; }
+    .code-block.riso-code[data-size="short"] pre,
+    .code-block.riso-code[data-size="single"] pre { padding-top: 44px; }
+    .code-block.riso-code .copy-btn {
+      position: static;
+      top: auto;
+      right: auto;
+      bottom: auto;
+      left: auto;
+      padding: 2px 6px;
+      border: 1px solid rgba(193, 202, 227, .28);
+      border-radius: 4px;
+      opacity: 1;
+    }
+    .code-block.riso-code .code-lang { opacity: 1 !important; }
   }
-  .post-body .riso-code .copy-btn.done { color: #87E9BC; }
-  .post-body .riso-code .copy-btn.failed { color: #FF98AC; }
-  .post-body .riso-code .copy-btn:focus-visible,
-  .post-body .riso-code pre:focus-visible { outline: 2px solid #8EA8FF; outline-offset: -3px; }
-  .post-body .riso-code pre {
-    grid-area: 1 / 1;
+
+  /* 代码区铺满整行 */
+  .code-block.riso-code pre {
     display: flex;
     align-items: flex-start;
     overflow-x: auto;
     margin: 0;
     background: var(--plate) !important;
-    color: #BBBEBF;
+    color: #C5C9D4;
     padding: 12px 6px 12px 0;
-    font: 400 15px/1.65 Consolas,'Cascadia Mono','DM Mono','Noto Sans Mono',monospace;
+    font: 400 14.5px/1.65 Consolas, 'Cascadia Mono', 'DM Mono', 'Noto Sans Mono', monospace;
     font-variant-ligatures: none;
     white-space: pre;
     min-width: 0;
@@ -101,7 +185,7 @@
     scrollbar-width: thin;
     scrollbar-color: #637091 transparent;
   }
-  .post-body .riso-code pre code {
+  .code-block.riso-code pre code {
     display: block;
     flex: none;
     font: inherit;
@@ -117,7 +201,7 @@
     overflow: visible;
     tab-size: inherit;
   }
-  .post-body .riso-code .code-gutter {
+  .code-block.riso-code .code-gutter {
     position: sticky;
     left: 0;
     z-index: 1;
@@ -131,17 +215,27 @@
     background: var(--plate);
     user-select: none;
   }
-  .post-body .riso-code[data-size="short"] .code-gutter,
-  .post-body .riso-code[data-size="single"] .code-gutter { display:none; }
-  @media(max-width:600px) {
-    .post-body .riso-code pre { font-size: 14px; }
-    .post-body .riso-code .code-toolbar { margin-right: 2px; }
-    .post-body .riso-code .code-lang { font-size: 11px; }
-    .post-body .riso-code .code-gutter { min-width: 32px; padding: 0 7px; }
-    .post-body .riso-code pre code { padding-left: 11px; }
+  .code-block.riso-code[data-size="short"] .code-gutter,
+  .code-block.riso-code[data-size="single"] .code-gutter { display: none; }
+
+  /* 1–4 行短代码块无法靠横向滚动把首行尾部滚出右上角浮层，给首行上方留出胶囊高度 */
+  .code-block.riso-code[data-size="short"] pre,
+  .code-block.riso-code[data-size="single"] pre {
+    padding-top: 38px;
+  }
+
+  @media (max-width: 600px) {
+    .code-block.riso-code pre { font-size: 12.5px; }
+    .code-block.riso-code .code-toolbar { top: 6px; right: 6px; --tb-px: 7px; --tb-py: 3px; }
+    .code-block.riso-code .code-lang { font-size: 10.5px; max-width: 92px; }
+    .code-block.riso-code .code-gutter { min-width: 32px; padding: 0 7px; }
+    .code-block.riso-code pre code { padding-left: 11px; }
+    @media (hover: none) {
+      .code-block.riso-code .code-toolbar { gap: 6px; }
+    }
   }
 }
 @media print {
   .post-body .riso-code .code-toolbar { display: none; }
-  .post-body .riso-code pre code span { color: #111 !important; }
+  .post-body .riso-code pre code span { color: #111 !important; background: transparent !important; }
 }

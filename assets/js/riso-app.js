@@ -25,7 +25,7 @@
   var BY_SLUG = Object.create(null);
   NOTES.forEach(function (n) { BY_SLUG[n.slug] = n; });
 
-  /* 与线上 app.js 完全一致的工具清单 */
+  /* 站内工具 */
   var TOOLS = [
     {
       kind: '网络协议',
@@ -221,7 +221,19 @@
     });
   }
 
-  /* ---------- 移动端导航 ---------- */
+  /* ---------- 吸顶与移动端导航 ---------- */
+  var siteNav = $('siteNav');
+  var navHeight = 0;
+  function syncNavHeight() {
+    navHeight = siteNav.offsetHeight;
+    document.documentElement.style.setProperty('--nav-height', navHeight + 'px');
+    scheduleTocSpy();
+  }
+  if (siteNav) {
+    if (window.ResizeObserver) new ResizeObserver(syncNavHeight).observe(siteNav);
+    else window.addEventListener('resize', syncNavHeight);
+  }
+
   function closeMobileNav() {
     document.body.classList.remove('nav-open');
     var nav = $('mainNav');
@@ -296,7 +308,7 @@
     if (head === 'categories') return { name: 'categories' };
     if (head === 'tags') return { name: 'categories', scrollTo: 'tagWall' };
     if (head === 'tools') return { name: 'tools' };
-    if (head === 'changelog') return { name: 'changelog', tab: query.tab === 'archive' ? 'archive' : 'log' };
+    if (head === 'changelog') return { name: 'changelog', tab: query.tab === 'log' ? 'log' : 'archive' };
     if (head === 'archive') return { name: 'changelog', tab: 'archive' };
     if (head === 'links') return { name: 'about', scrollTo: 'linksBox' };
     if (head === 'about') return { name: 'about' };
@@ -349,11 +361,8 @@
   }
 
   /* ---------- 通用小组件 ---------- */
-  var STAMP_WORDS = ['★', '✶', '✦', '✷', '◉'];
   function noteCardHTML(n, idx) {
     var cat = n.category || '未分类';
-    var isNew = LATEST.slice(0, 2).some(function (x) { return x.slug === n.slug; });
-    var stamp = isNew ? 'NEW<br>★' : ('NO.<br>' + String(idx + 1).padStart(2, '0'));
     var catLabel = cat + (n.subcategory ? ' · ' + n.subcategory : '');
     var tagsHtml = (n.tags || []).slice(0, 3).map(function (t) {
       return '<a class="z-tag" href="' + tagHref(t) + '"># ' + esc(t) + '</a>';
@@ -368,7 +377,6 @@
       '<div class="z-meta"><span>阅读 ' + readingMin(n) + ' min</span><span>' + fmtWords(n.words) + ' 字</span>' +
         (n.updated && n.updated !== n.date ? '<span>修订 ' + esc(fmtDate(n.updated, '-')) + '</span>' : '') + '</div>' +
       (tagsHtml ? '<div class="z-tags">' + tagsHtml + '</div>' : '') +
-      '<div class="z-stamp" aria-hidden="true">' + stamp + '</div>' +
     '</article>';
   }
 
@@ -777,15 +785,15 @@
       for (var i = 0; i < tocHeadings.length; i++) {
         var el = document.getElementById(tocHeadings[i].id);
         if (!el) continue;
-        // 目录定位留白为 28px。判定线过低会跳过相邻的短小节。
-        if (el.getBoundingClientRect().top <= 40) currentId = tocHeadings[i].id;
+        // 吸顶栏下方预留 28px，另留 12px 容差，避免跳过相邻的短小节。
+        if (el.getBoundingClientRect().top <= navHeight + 40) currentId = tocHeadings[i].id;
         else break;
       }
       if (!currentId) currentId = tocHeadings[0].id;
       // 文末可能没有足够空间把目标标题滚到顶部。
       if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
         var focused = document.activeElement;
-        var onHeading = focused && focused.getBoundingClientRect().top >= 0 &&
+        var onHeading = focused && focused.getBoundingClientRect().top >= navHeight &&
           tocHeadings.some(function (h) { return h.id === focused.id; });
         currentId = onHeading ? focused.id : tocHeadings[tocHeadings.length - 1].id;
       }
@@ -826,6 +834,158 @@
     return picked.slice(0, 3);
   }
 
+  /* ---------- 全站目录树（分类 → 二级子分类 → 笔记，与旧版一致的层级） ---------- */
+  var CARET_SVG = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+  var treeOpenCats = Object.create(null);
+  var treeOpenSubs = Object.create(null);
+
+  function siteMenuTree() {
+    var byCat = {};
+    NOTES.forEach(function (n) {
+      var c = n.category || '未分类';
+      (byCat[c] = byCat[c] || []).push(n);
+    });
+    var byDate = function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return a.slug < b.slug ? 1 : -1;
+    };
+    var cats = CATS.map(function (c) { return c[0]; }).filter(function (c) { return !!byCat[c]; });
+    Object.keys(byCat).forEach(function (c) { if (cats.indexOf(c) < 0) cats.push(c); });
+
+    return cats.map(function (c) {
+      var subs = {};
+      var loose = [];
+      byCat[c].forEach(function (n) {
+        var sub = String(n.subcategory || '').trim();
+        if (sub) (subs[sub] = subs[sub] || []).push(n);
+        else loose.push(n);
+      });
+      var groups = Object.keys(subs).sort(function (a, b) {
+        return subs[b].length - subs[a].length || a.localeCompare(b, 'zh');
+      }).map(function (sub) {
+        return { sub: sub, notes: subs[sub].slice().sort(byDate) };
+      });
+      return { cat: c, count: byCat[c].length, groups: groups, loose: loose.sort(byDate) };
+    });
+  }
+
+  function siteTreeHTML(currentSlug, currentCat) {
+    var out = ['<li class="tree-root"><a class="tree-row lv0 tree-all" href="#/notes"><span class="tree-label">全部笔记</span><span class="count">' + NOTES.length + '</span></a></li>'];
+    siteMenuTree().forEach(function (g) {
+      var isCurCat = g.cat === currentCat;
+      var open = treeOpenCats[g.cat] !== undefined ? treeOpenCats[g.cat] : isCurCat;
+      var sub = [];
+      g.groups.forEach(function (grp) {
+        var hasCur = grp.notes.some(function (x) { return x.slug === currentSlug; });
+        var subKey = g.cat + '/' + grp.sub;
+        var subOpen = treeOpenSubs[subKey] !== undefined ? treeOpenSubs[subKey] : hasCur;
+        sub.push(
+          '<li class="tree-group' + (subOpen ? ' is-open' : '') + '">' +
+            '<button class="tree-row lv2 tree-group-head" type="button" data-toggle-sub="' + attr(subKey) + '" aria-expanded="' + subOpen + '">' +
+              '<span class="tree-caret">' + CARET_SVG + '</span>' +
+              '<span class="tree-label">' + esc(grp.sub) + '</span>' +
+              '<span class="count">' + grp.notes.length + '</span>' +
+            '</button>' +
+            '<ul class="tree-sub">' +
+              grp.notes.map(function (x) { return '<li>' + siteTreeNoteLink(x, currentSlug) + '</li>'; }).join('') +
+            '</ul>' +
+          '</li>'
+        );
+      });
+      g.loose.forEach(function (x, i) {
+        sub.push('<li' + (i === 0 && g.groups.length ? ' class="is-loose-first"' : '') + '>' + siteTreeNoteLink(x, currentSlug) + '</li>');
+      });
+      out.push(
+        '<li class="tree-cat' + (open ? ' is-open' : '') + '">' +
+          '<div class="tree-row lv1">' +
+            '<button class="tree-toggle" type="button" data-toggle-cat="' + attr(g.cat) + '" aria-expanded="' + open + '" aria-label="' + (open ? '收起分类 ' : '展开分类 ') + attr(g.cat) + '">' + CARET_SVG + '</button>' +
+            '<a class="tree-label' + (isCurCat ? ' active' : '') + '" href="' + catHref(g.cat) + '" title="' + attr(g.cat) + '">' + esc(g.cat) + '</a>' +
+            '<span class="count">' + g.count + '</span>' +
+          '</div>' +
+          '<ul class="tree-sub">' + sub.join('') + '</ul>' +
+        '</li>'
+      );
+    });
+    return '<ul class="side-tree">' + out.join('') + '</ul>';
+  }
+
+  function siteTreeNoteLink(n, currentSlug) {
+    var active = n.slug === currentSlug;
+    return '<a class="tree-note' + (active ? ' active' : '') + '" href="' + noteHref(n.slug) + '" title="' + attr(n.title) + '"' +
+      (active ? ' aria-current="page"' : '') + '>' + esc(n.title) + '</a>';
+  }
+
+  function renderSiteTree(n) {
+    var box = $('siteTreeBody');
+    if (!box) return;
+    box.innerHTML = siteTreeHTML(n.slug, n.category || '未分类');
+    bindSiteTreeEvents();
+
+    // 把当前阅读笔记滚进左侧目录可视区
+    requestAnimationFrame(function () {
+      var activeLink = box.querySelector('.tree-note.active');
+      var scroller = $('siteTreeScroll');
+      if (!activeLink || !scroller || scroller.clientHeight <= 0) return;
+      var br = scroller.getBoundingClientRect();
+      var lr = activeLink.getBoundingClientRect();
+      if (lr.top < br.top + 8 || lr.bottom > br.bottom - 8) {
+        scroller.scrollTop += (lr.top - br.top) - (scroller.clientHeight / 2) + (lr.height / 2);
+      }
+    });
+  }
+
+  function revealTreeItem(li, scroller) {
+    requestAnimationFrame(function () {
+      if (!scroller || !document.contains(li) || scroller.clientHeight <= 0) return;
+      var br = scroller.getBoundingClientRect();
+      var lr = li.getBoundingClientRect();
+      var pad = 12, delta = 0;
+      if (lr.height > br.height - pad * 2) delta = lr.top - br.top - pad;
+      else if (lr.top < br.top + pad) delta = lr.top - br.top - pad;
+      else if (lr.bottom > br.bottom - pad) delta = lr.bottom - br.bottom + pad;
+      if (delta) {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        scroller.scrollBy({ top: delta, behavior: reduce ? 'instant' : 'smooth' });
+      }
+    });
+  }
+
+  function bindSiteTreeEvents() {
+    var rail = $('siteTreeRail');
+    if (!rail || rail.dataset.treeBound === '1') return;
+    rail.dataset.treeBound = '1';
+    rail.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-toggle-cat], [data-toggle-sub]') : null;
+      if (!btn) return;
+      e.preventDefault();
+      var li = btn.closest('li');
+      if (!li) return;
+      var on = !li.classList.contains('is-open');
+      li.classList.toggle('is-open', on);
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (btn.hasAttribute('data-toggle-cat')) {
+        var cat = btn.getAttribute('data-toggle-cat');
+        treeOpenCats[cat] = on;
+        btn.setAttribute('aria-label', (on ? '展开分类 ' : '收起分类 ') + cat);
+      } else {
+        treeOpenSubs[btn.getAttribute('data-toggle-sub')] = on;
+      }
+      if (on) revealTreeItem(li, $('siteTreeScroll'));
+      return;
+    });
+
+    // 点击目录里当前已打开的这篇笔记：hash 不变、浏览器不触发 hashchange，手动收起/保持状态不刷新页面
+    rail.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('a.tree-note');
+      if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      var raw = link.getAttribute('href') || '';
+      if (raw === location.hash || raw === location.hash.split('?')[0]) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  }
+
   function jumpToHeading(id, smooth) {
     var target = $(id);
     if (!target || !$('postBody') || !$('postBody').contains(target) ||
@@ -857,7 +1017,13 @@
     }).join('');
 
     $('app').innerHTML =
-      '<div class="wrap"><div class="article-shell">' +
+      '<div class="note-page-wrap"><div class="article-shell with-site-tree">' +
+        '<aside class="site-tree-rail" id="siteTreeRail" aria-label="全站目录">' +
+          '<div class="site-tree-box">' +
+            '<div class="site-tree-head"><span class="site-tree-title">全站目录</span><a href="#/notes" class="site-tree-all-link">全部 →</a></div>' +
+            '<div class="site-tree-scroll" id="siteTreeScroll"><div class="site-tree-body" id="siteTreeBody"></div></div>' +
+          '</div>' +
+        '</aside>' +
         '<div class="article-main">' +
           '<nav class="crumbs" aria-label="面包屑导航">' +
             '<a href="#/notes">文章库</a><span>/</span>' +
@@ -883,6 +1049,8 @@
         '</div>' +
         '<aside class="toc-rail" id="tocRail" hidden><div class="toc-box"><div class="toc-title">本文目录</div><nav id="tocNav" aria-label="文章目录"></nav></div></aside>' +
       '</div></div>';
+
+    renderSiteTree(n);
 
     // 展示端渲染器根据 slug 识别有历史排版笔误的笔记。
     var postEl = $('postBody');
@@ -932,6 +1100,9 @@
         });
       }
       scheduleTocSpy();
+    } else {
+      var shell = document.querySelector('.article-shell');
+      if (shell) shell.classList.add('no-toc');
     }
 
     // 正文图片处理与放大
@@ -1183,13 +1354,13 @@
 
   function renderChangelog(route) {
     setTitle('时间线与更新日志');
-    var tab = route.tab === 'archive' ? 'archive' : 'log';
+    var tab = route.tab === 'log' ? 'log' : 'archive';
     $('app').innerHTML =
-      pageHero('CHANGELOG & ARCHIVE', '时间线', '左边是这本笔记的更新日志，右边是按年按月折好的文章合订本。') +
+      pageHero('ARCHIVE & CHANGELOG', '时间线', '先看按年月折好的文章合订本，也可以切到「站点更新」看看这本小志最近改了什么。') +
       '<div class="wrap" style="padding-bottom:72px">' +
         '<div class="seg-tabs" role="tablist" aria-label="时间线视图切换" style="margin-bottom:30px">' +
-          '<button type="button" class="seg-btn" role="tab" data-tab="log">站点更新日志</button>' +
           '<button type="button" class="seg-btn" role="tab" data-tab="archive">文章归档</button>' +
+          '<button type="button" class="seg-btn" role="tab" data-tab="log">站点更新</button>' +
         '</div>' +
         '<div id="clPanel"></div>' +
       '</div>';
@@ -1218,6 +1389,9 @@
       var b = e.target.closest('[data-tab]');
       if (!b) return;
       tab = b.getAttribute('data-tab');
+      try {
+        history.replaceState(null, '', tab === 'log' ? '#/changelog?tab=log' : '#/changelog');
+      } catch (err) {}
       draw();
     });
     draw();
@@ -1250,7 +1424,7 @@
             '<div class="stat-stamp"><b>' + TAGS.length + '</b><span>索引标签</span></div>' +
             '<div class="stat-stamp"><b>' + wordsLabel + '</b><span>累计字数（' + fmtWords(wordsNum) + '）</span></div>' +
           '</div>' +
-          '<div class="about-card" id="linksBox" style="scroll-margin-top:90px">' +
+          '<div class="about-card" id="linksBox">' +
             '<h3 style="margin-top:0">传送门与链接</h3>' +
             '<div class="link-list" style="display:flex;flex-direction:column;gap:12px;margin-top:14px">' +
               '<a href="https://github.com/deus-088/secnotes" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:none">↗ GitHub 仓库（deus-088/secnotes）</a>' +
@@ -1305,9 +1479,7 @@
 
   function doSearch(rawQuery) {
     var q = String(rawQuery || '').trim().toLowerCase();
-    if (!q) {
-      return { items: LATEST.slice(0, 6).map(function (n) { return { n: n, snippet: summaryOf(n, 70) }; }), total: LATEST.length, keywords: [], isDefault: true };
-    }
+    if (!q) return { items: [], total: 0, keywords: [] };
     var keywords = q.split(/\s+/).filter(Boolean);
     var scored = [];
     NOTES.forEach(function (n) {
@@ -1328,30 +1500,16 @@
         if (inB) score += 2;
       }
       if (!ok) return;
-      // 找正文首个命中位置
-      var firstPos = -1;
-      for (var j = 0; j < keywords.length; j++) {
-        var pos = bodyL.indexOf(keywords[j]);
-        if (pos >= 0 && (firstPos < 0 || pos < firstPos)) firstPos = pos;
-      }
-      var snippet;
-      if (firstPos >= 0) {
-        var start = Math.max(0, firstPos - 36);
-        snippet = (start > 0 ? '…' : '') + stripMd(n.body.slice(start, firstPos + 76)) + '…';
-      } else {
-        snippet = summaryOf(n, 78);
-      }
-      scored.push({ n: n, score: score, snippet: snippet, date: n.date || '' });
+      scored.push({ n: n, score: score, date: n.date || '' });
     });
     scored.sort(function (a, b) {
       if (b.score !== a.score) return b.score - a.score;
       return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0);
     });
     return {
-      items: scored.slice(0, 30).map(function (s) { return { n: s.n, snippet: s.snippet }; }),
+      items: scored.slice(0, 30).map(function (s) { return s.n; }),
       total: scored.length,
-      keywords: keywords,
-      isDefault: false
+      keywords: keywords
     };
   }
 
@@ -1362,23 +1520,21 @@
     searchState.query = rawQuery;
     searchState.results = res.items;
     searchState.index = 0;
+    box.scrollTop = 0;
 
+    var status = $('searchStatus');
     if (!res.items.length) {
-      box.innerHTML = '<div class="search-empty" style="padding:34px 22px;text-align:center">' +
-        '<p style="font-size:17px;font-weight:700;margin-bottom:8px">没有搜到包含这些词的笔记</p>' +
-        '<p style="font-size:13px;color:var(--muted)">试试更短的关键词（例如只输入「盲注」或「上传」），空格代表「同时包含」。</p></div>';
+      box.textContent = '';
+      status.textContent = res.keywords.length
+        ? '没有找到匹配的笔记，试试更短的关键词。'
+        : '搜索标题、标签或正文，多个关键词用空格分隔。';
       return;
     }
 
-    var head = '<div class="search-tip" style="padding:10px 20px;font-size:12px;color:var(--muted);background:var(--paper-alt);border-bottom:1px dashed var(--ink-line)">' +
-      (res.isDefault ? '最近收录的笔记 · 输入任意关键词开始全文检索' : ('共找到 ' + res.total + ' 篇匹配笔记' + (res.total > 30 ? '，显示前 30 篇' : ''))) + '</div>';
-
-    box.innerHTML = head + res.items.map(function (it, idx) {
-      var n = it.n;
+    status.textContent = '找到 ' + res.total + ' 篇笔记' + (res.total > 30 ? '，显示前 30 篇' : '');
+    box.innerHTML = res.items.map(function (n, idx) {
       return '<a class="search-item' + (idx === 0 ? ' selected' : '') + '" href="' + noteHref(n.slug) + '" data-sidx="' + idx + '">' +
-        '<div class="si-title">' + highlightSafe(n.title, res.keywords) + '</div>' +
-        '<div class="si-meta">' + esc(n.category) + ' · ' + esc(fmtDate(n.date)) + ' · 阅读 ' + readingMin(n) + ' min</div>' +
-        '<div class="si-sum">' + highlightSafe(it.snippet, res.keywords) + '</div>' +
+        '<span class="si-title">' + highlightSafe(n.title, res.keywords) + '</span>' +
       '</a>';
     }).join('');
 
@@ -1397,27 +1553,14 @@
     var item = searchState.results[index];
     if (!item) return;
     var route = parseRoute();
-    var sameNote = route.name === 'note' && findNote(route.slug) === item.n;
+    var sameNote = route.name === 'note' && findNote(route.slug) === item;
     closeSearch(sameNote);
-    if (!sameNote) location.hash = noteHref(item.n.slug);
+    if (!sameNote) location.hash = noteHref(item.slug);
   }
 
   function initSearchModal() {
     var modal = $('searchModal');
     if (!modal) return;
-    modal.style.display = 'none';
-    modal.innerHTML =
-      '<div class="search-backdrop" data-close-search></div>' +
-      '<div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索笔记">' +
-        '<div class="search-bar">' +
-          '<span class="s-icon" aria-hidden="true">⌕</span>' +
-          '<input type="text" class="search-input" id="searchInput" placeholder="搜索标题、payload、命令、标签…（空格分隔多个词）" autocomplete="off">' +
-          '<button type="button" class="search-close" data-close-search aria-label="关闭搜索">Esc</button>' +
-        '</div>' +
-        '<div class="search-results" id="searchResults"></div>' +
-        '<div class="search-foot">↑ ↓ 选择 · Enter 打开 · Esc 关闭 · Ctrl / ⌘ + K 随时唤起</div>' +
-      '</div>';
-
     modal.addEventListener('click', function (e) {
       if (e.target.closest('[data-close-search]')) closeSearch();
     });
@@ -1425,6 +1568,7 @@
     var inp = $('searchInput');
     inp.addEventListener('input', function () {
       clearTimeout(searchState.timer);
+      if (!inp.value.trim()) { drawSearchResults(inp.value); return; }
       searchState.timer = setTimeout(function () { drawSearchResults(inp.value); }, 120);
     });
   }
@@ -1432,16 +1576,17 @@
   function openSearch() {
     if (searchState.open) return;
     if (lightboxState.open) closeLightbox();
+    closeMobileNav();
     searchState.open = true;
     searchState.lastFocus = document.activeElement;
     var modal = $('searchModal');
-    modal.hidden = false;
-    modal.style.display = 'flex';
-    document.body.classList.add('modal-open');
     var inp = $('searchInput');
-    drawSearchResults(inp.value);
+    inp.value = '';
+    drawSearchResults('');
+    modal.inert = false;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
     inp.focus({ preventScroll: true });
-    inp.select();
   }
 
   function closeSearch(restoreFocus) {
@@ -1449,8 +1594,8 @@
     if (!searchState.open) return;
     searchState.open = false;
     var modal = $('searchModal');
+    modal.inert = true;
     modal.hidden = true;
-    modal.style.display = 'none';
     if (!lightboxState.open) document.body.classList.remove('modal-open');
     if (restoreFocus !== false && searchState.lastFocus && document.contains(searchState.lastFocus)) {
       try { searchState.lastFocus.focus({ preventScroll: true }); } catch (e) {}
@@ -1544,7 +1689,7 @@
     }
     if (e.key === 'Escape') {
       if (lightboxState.open) { closeLightbox(); return; }
-      if (searchState.open) { closeSearch(); return; }
+      if (searchState.open) { e.preventDefault(); closeSearch(); return; }
       if (document.body.classList.contains('nav-open')) {
         closeMobileNav();
         var mb = $('menuBtn');
@@ -1647,6 +1792,7 @@
 
   initSearchModal();
   renderNotice();
+  if (siteNav) syncNavHeight();
   window.addEventListener('hashchange', renderRoute);
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', renderRoute);
